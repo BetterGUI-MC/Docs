@@ -88,7 +88,11 @@ export default app.config({
             layoutProps={{ ...props.layoutProps, tree }}
             addon={
               addonPage
-                ? { source: props.page.data.source, download: props.page.data.download }
+                ? {
+                    source: props.page.data.source,
+                    download: props.page.data.download,
+                    entry: props.page.data["addon-list-entry"],
+                  }
                 : undefined
             }
           />

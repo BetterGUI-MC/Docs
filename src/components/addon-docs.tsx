@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createIsland } from "@fumapress/astro/client";
 import type { PageData, SharedLayoutProps } from "@fumapress/astro/config";
 import type * as PageTree from "fumadocs-core/page-tree";
@@ -6,6 +6,7 @@ import type { TOCItemType } from "fumadocs-core/toc";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { DocsBody, DocsPage, PageLastUpdate } from "fumadocs-ui/layouts/docs/page";
 import { isAddonIndex, listAddons, type AddonLink } from "../lib/addons";
+import { loadAddonDownloads } from "../lib/addon-downloads";
 
 type PlacedSlot = { element: ReactNode; region?: string };
 
@@ -34,7 +35,7 @@ function AddonList({ items, base }: { items: AddonLink[]; base: string }) {
 type Props = {
   layoutProps: SharedLayoutProps & { tree: PageTree.Root };
   pageData: PageData;
-  addon?: { source?: string; download?: string };
+  addon?: { source?: string; download?: string; entry?: string };
   base: string;
   toc: TOCItemType[];
   slots: Record<string, PlacedSlot | undefined>;
@@ -43,6 +44,23 @@ type Props = {
 
 export const AddonDocs = createIsland(
   ({ layoutProps, pageData, addon, base, toc, slots, children }: Props) => {
+    const [download, setDownload] = useState(addon?.download);
+
+    useEffect(() => {
+      const entry = addon?.entry;
+      if (!entry) return;
+
+      let cancelled = false;
+      loadAddonDownloads().then((downloads) => {
+        const latest = downloads.get(entry);
+        if (!cancelled && latest) setDownload(latest);
+      });
+
+      return () => {
+        cancelled = true;
+      };
+    }, [addon?.entry]);
+
     const actions: ReactNode[] = [
       slots["core:markdown"]?.element,
       slots["core:view-options"]?.element,
@@ -76,9 +94,9 @@ export const AddonDocs = createIsland(
                     Source Code
                   </a>
                 )}
-                {addon?.download && (
+                {download && (
                   <a
-                    href={addon.download}
+                    href={download}
                     target="_blank"
                     rel="noreferrer"
                     className="rounded-md bg-fd-primary px-3 py-1.5 text-sm font-medium text-fd-primary-foreground no-underline hover:opacity-90"

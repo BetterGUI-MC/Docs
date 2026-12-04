@@ -8,6 +8,7 @@ export const collections = {
     loader: pageLoader(),
     schema: pageSchema.extend({
       "addon-page": z.boolean().optional(),
+      "addon-list-entry": z.string().optional(),
       source: z.string().optional(),
       download: z.string().optional(),
     }),
