@@ -8,11 +8,11 @@ download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/DynamicTitle/"
 
 ## Description
 
-This is an addon for your existing menus. This enables updating inventory titles.
+This addon updates the title of an existing menu while it is open, for example to animate it frame by frame. You only change the inventory creator of the menu, so the rest of the menu stays as it is.
 
 ## How to use
 
-Set the `creator` option of the `menu-settings` to be `dynamic-title`
+Set the `creator` option of the `menu-settings` to `dynamic-title`, then set the title in `name`.
 
 ```yaml
 menu-settings:
@@ -52,5 +52,5 @@ menu-settings:
 ```
 
 :::warning
-Sometimes when you close the menu, the menu will not be closed. It's a known (and wont-fix) bug because of how the packet is sent. You may have to set the `title-period` higher to reduce the chance the bug occurs.
+Sometimes when you close the menu, the menu will not be closed. It's a known (and will-not-be-fixed) bug caused by how the title packet is sent. You may have to set the `title-period` higher to reduce the chance the bug occurs.
 :::

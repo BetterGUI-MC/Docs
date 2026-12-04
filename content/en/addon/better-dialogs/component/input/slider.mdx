@@ -3,7 +3,9 @@ title: Slider
 description: "Add a slider input so players can pick a value inside a defined range."
 ---
 
-This is an input component that allows players to select a value within a specified range using a slider.
+A slider input lets the player pick a number inside a range by dragging a slider. You set the range with `start` and `end`, and the jumps between two values with `step`.
+
+`type: slider` also accepts the aliases `number`, `range` and `number-input`.
 
 ## Format
 
@@ -34,9 +36,11 @@ slider-input-component:
   initial: 50
 ```
 
+You can also set the `width` of the input; if you do not set it, the width is 200.
+
 ## Value Format
 
-You can define the display format for the slider value when using the variable by following the variable format `{dialog_<variable_name>:<format>}`
+You can define the display format for the slider value when using the variable by following the variable format `{dialog_<variable_name>:<format>}`, where `<format>` is a Java `DecimalFormat` pattern. For example, `{dialog_age:000}` displays the value 18 as `018`.
 
 ## Example
 

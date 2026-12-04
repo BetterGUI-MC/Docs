@@ -3,10 +3,18 @@ title: Add a menu
 description: "Create your first menu and open it in-game."
 ---
 
+A menu is a YAML file in the `plugins/BetterGUI/menu` folder. BetterGUI reads every file in that folder, so the file name becomes the menu name. The plugin already creates `example.yml` and `addondownloader.yml` there on the first start, so make a new file for your own menu.
+
 1. Go to the `plugins/BetterGUI/menu` folder
-2. Create a ".yml" file
+2. Create a `.yml` file
 3. Open the created file
 4. [Add some menu settings and buttons](/menu)
 5. Save the file
-6. Reload the plugin
+6. Reload the plugin with `/reloadmenu`
 7. Done
+
+The menu name is the file name, extension included, unless you change [the menu name settings](/basic/config). For a file called `shop.yml`, the plugin registers the menu `shop.yml`, the command `/openmenu shop.yml` opens it, and the default permission is `bettergui.shop.yml`.
+
+:::tip
+Every menu starts with a `menu-settings` section that holds the title, the size and the open command. Everything outside `menu-settings` is a [button](/button).
+:::

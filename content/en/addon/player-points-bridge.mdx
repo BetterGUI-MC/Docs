@@ -6,12 +6,14 @@ source: "https://github.com/BetterGUI-MC/PlayerPointsBridge/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/PlayerPointsBridge/"
 ---
 
+This addon connects BetterGUI with [PlayerPoints](https://www.spigotmc.org/resources/playerpoints.80745/): you can show the player's points, give points, and use points as a requirement in your menus.
+
 :::warning
 Depend: [PlayerPoints](https://www.spigotmc.org/resources/playerpoints.80745/)
 :::
 
 ## Variable
-* `{points}` gets the points the player having
+* `{points}` gets the number of points the player has
 
 ## Action
 
@@ -44,7 +46,7 @@ point:
 
 ### Description
 * This requirement checks if the player has at least `<value>` points
-* You can set the `take` value (`true` or `false`) to allow/disallow the plugin to take the points of the player alter checking successfully
+* You can set the `take` value (`true` or `false`) to allow or disallow the plugin to take the points from the player after a successful check. It defaults to `true`, so the plain `point: <value>` form takes the points.
 
 ### Example
 ```yaml

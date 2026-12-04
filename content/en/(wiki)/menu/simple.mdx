@@ -3,7 +3,9 @@ title: Simple Menu
 description: "The default chest-like menu type, with open, close and refresh settings."
 ---
 
-This is the default menu type of BetterGUI, represents a chest-like GUI.
+The simple menu is the default menu type of BetterGUI. It displays a chest-like inventory, and every entry outside `menu-settings` is a [button](/button) placed in a slot.
+
+Use it for any normal menu. You only need another type when the menu should do something special, such as downloading addons or opening one of several menus.
 
 ## Format
 
@@ -97,6 +99,11 @@ button2:
 * `view-requirement`: the [Requirement](/requirement) to check before opening the menu. If it is not met, the menu will not be opened.
 * `close-requirement`: the [Requirement](/requirement) to check before closing the menu. If it is not met, the menu will not be closed.
 * `argument-processor`: the [Argument Processor](/argument) to handle the arguments of the command to open the menu.
+* `title` and `name` are the same setting, so use whichever you prefer. The example below uses `name`.
+* `inventory-type` and `inventory` are the same setting, and so are `auto-refresh` and `ticks`.
+* `default-button` and `default-icon` are the same special button. It fills every slot that has no button of its own.
+* `click-delay` waits 50 milliseconds by default, which is one tick.
+* When you do not set `permission`, the menu uses `bettergui.<menu-name>`.
 
 ## Example
 
@@ -147,3 +154,5 @@ durability-armor:
   POSITION-X: 2
   POSITION-Y: 2
 ```
+
+The menu opens with `/menu` and refreshes every 5 ticks. `default-icon` is an animated button that fills the empty slots and cycles through three glass pane colors, while `spawn-cmd` and `durability-armor` are placed with `POSITION-X` and `POSITION-Y`.

@@ -6,7 +6,9 @@ source: "https://github.com/BetterGUI-MC/AlternativeCommandListener/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/AlternativeCommandListener/"
 ---
 
-This addon adds an alternative feature for menu commands to solve the "duplicated command" issue.
+This addon adds an alternative way to handle menu commands, which solves the "duplicated command" issue: when the command is also registered by another plugin, the server may refuse to register it or run the wrong handler.
+
+Instead of registering its own command, the addon listens for the command the player types. If the command matches a BetterGUI menu command, it cancels the normal dispatch and runs the menu command itself.
 
 ## Config.yml
 
@@ -15,7 +17,7 @@ This addon adds an alternative feature for menu commands to solve the "duplicate
 ignored-commands:
 - warp test
 
-# Ignore case-sensitive when checking commands
+# Ignore case when comparing commands
 case-insensitive: true
 
 # Should we ignore the commands in ignored-commands

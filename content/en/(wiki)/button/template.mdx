@@ -3,7 +3,7 @@ title: Template Button
 description: "Reuse a shared template button across menus with different settings and variables."
 ---
 
-This is an arbitrary button that can be used as a template for various copies of the buttons with slightly different settings and/or values.
+A template button is a button defined once in the template folder and reused in any menu. Each copy can override settings and pass its own variable values, so you do not have to repeat the same options in every menu.
 
 ## Format
 
@@ -20,16 +20,19 @@ button-name:
 
 ## Note
 
-* `template`: the name of the button in the template folder
-  * The template folder (located at `plugins/BetterGUI/template`) is basically a folder containing `yml` files defining common buttons to use in all menus
-  * You can get the registered template buttons by using the command [`gettemplatebuttons`](/basic/command)
-* `variable`: the variables to apply to the template button. This will help you to create many buttons with different attributes from one single template button.
+* `template`: the name of the button in the template folder.
+  * The template folder (located at `plugins/BetterGUI/template`) is a folder containing `yml` files that define common buttons you can use in all menus.
+  * You can get the registered template buttons by using the command [`gettemplatebuttons`](/basic/command).
+* `variable`: the variables to apply to the template button. This helps you create many buttons with different attributes from one single template button. Every `{<variable>}` inside the template is replaced with the value you set here.
 
 ## Example
 
 ### Using Template Button
 
-* **Normal Case**
+Both versions below define the same item. With a template, the shared part lives in the template file and each button only sets what is different.
+
+**Normal Case**
+
 ```yaml
 # Not using template
 button1:
@@ -53,7 +56,8 @@ button2:
   command: "tell: &cYou clicked this again"
 ```
 
-* **Using Template Button**
+**Using Template Button**
+
 ```yaml
 # Using template
 button1:
@@ -77,6 +81,9 @@ test:
 ```
 
 ### Use `variable` option
+
+Here the template file uses `{xp}`, and each button fills it in with its own `variable` value. All four buttons share the same template, but each one gives a different amount of XP.
+
 ```yaml
 # This will create 4 buttons with different XP amount. These buttons give XP to the player
 test-xp-100:

@@ -3,7 +3,7 @@ title: Broadcast Message
 description: "Send a message to every online player."
 ---
 
-This action will send the message to every online players
+This action sends a message to every player who is online on the server. Use it for announcements, such as telling everyone when a player clicks a button.
 
 ## Format
 
@@ -12,3 +12,8 @@ This action will send the message to every online players
 ## Example
 
 * `broadcast: Hello`
+* `broadcast: &e{player} opened the shop`
+
+## Note
+
+* Placeholders are replaced with the values of the player who triggered the action.

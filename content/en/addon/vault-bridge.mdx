@@ -6,14 +6,16 @@ source: "https://github.com/BetterGUI-MC/VaultBridge/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/VaultBridge/"
 ---
 
+This addon connects BetterGUI with [Vault](https://www.spigotmc.org/resources/vault.34315/): you can show the player's money and group, give money, and use money or group as a requirement in your menus. The economy features need an economy plugin behind Vault, and the group features need a permission plugin behind Vault; the addon only registers what it finds.
+
 :::warning
 Depend: [Vault](https://www.spigotmc.org/resources/vault.34315/)
 :::
 
 ## Variable
-* `{money}` gets the money the player having
-* `{money_formatted}` gets the money the player having (formatted)
-* `{group}` gets the group the player is currently in
+* `{money}` gets the amount of money the player has
+* `{money_formatted}` gets the amount of money the player has (formatted by the economy plugin)
+* `{group}` gets the primary group the player is in
 
 ## Action
 
@@ -47,8 +49,8 @@ money:
 ```
 
 #### Description
-* This requirement checks if the money the player having is at least `<value>`
-* You can set the `take` value (`true` or `false`) to allow/disallow the plugin to take the money of the player alter checking successfully
+* This requirement checks if the money the player has is at least `<value>`
+* You can set the `take` value (`true` or `false`) to allow or disallow the plugin to take the money from the player after a successful check. It defaults to `true`, so the plain `money: <value>` form takes the money.
 
 #### Example
 ```yaml
@@ -76,8 +78,8 @@ check-money:
 group: <name>
 ```
 
-#### Decription
-This requirement checks if the player is in the group `<name>`
+#### Description
+This requirement checks if the player is in the group `<name>`.
 
 #### Example
 ```yaml

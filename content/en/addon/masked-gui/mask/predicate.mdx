@@ -3,7 +3,7 @@ title: Predicate Mask
 description: "Show one mask when a requirement is met and a fallback mask when it is not."
 ---
 
-This is a conditional mask. It will show the mask if the requirement is met. If not, it will show the fallback mask.
+A predicate mask chooses between two child masks. When the player meets `view-requirement`, the mask shows `success`; otherwise it shows `fallback`. Use it to swap a layout for players who unlocked something, or to show a locked state instead of leaving the area empty.
 
 ## Format
 
@@ -24,10 +24,10 @@ mask-name:
 
 ## Note
 
-* `success`: The [Mask](../mask) that will be shown if the `view-requirement` is met. If you don't set it, the mask will be empty.
-* `fallback`: The [Mask](../mask) that will be shown if the `view-requirement` is not met. If you don't set it, the mask will be empty.
-* `view-requirement`: The [Requirement](/requirement) that must be met for the `success` mask to be shown.
-* `check-only-on-creation`: If this value is set to `true`, the plugin will only check the `view-requirement` when the player opens the menu.
+* `view-requirement`: the [Requirement](/requirement) that must be met for the `success` mask to be shown.
+* `success`: the [Mask](../mask) that is shown when `view-requirement` is met. If you do not set it, that case shows nothing.
+* `fallback`: the [Mask](../mask) that is shown when `view-requirement` is not met. If you do not set it, that case shows nothing.
+* `check-only-on-creation`: if this is set to `true`, the plugin checks `view-requirement` only when the player opens the menu. By default the requirement is checked every time the menu is refreshed.
 
 ## Example
 

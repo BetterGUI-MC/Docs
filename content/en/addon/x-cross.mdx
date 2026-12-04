@@ -7,7 +7,8 @@ download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/XCross/"
 ---
 
 ## Description
-This addon integrates [XSeries](https://github.com/CryptoMorin/XSeries) so that you can use version-independent values in some item modifiers & actions.
+
+This addon integrates [XSeries](https://github.com/CryptoMorin/XSeries) so that you can use version-independent values in some item modifiers and actions. That means a name written for one Minecraft version keeps working after a server update.
 
 ## Item Modifier
 
@@ -61,8 +62,8 @@ xenc:
 ```
 
 #### Description
-* This modifier will add the `<enchantment>`s to the item
-* You can set the `[level]` of the `<enchantment>`. It's optional.
+* This modifier adds the `<enchantment>`s to the item
+* You can set the `[level]` of each `<enchantment>`. It's optional.
 
 #### Example
 ```yaml
@@ -96,7 +97,7 @@ xeffect:
 ```
 
 #### Description
-* This modifier will add the `<potion>` effect to the item.
+* This modifier adds the `<potion>` effect to the item.
 * You can set the `[duration]` and `[amplifier]` of the `<potion>` effect. These are optional.
 
 #### Example
@@ -121,7 +122,7 @@ xhead: <skull>
 
 #### Description
 * This modifier will set the `<skull>` of the item
-* `<skull>` accepts a player name, an UUID (unique id), an Base64 value, or a `texture.minecraft.net` URL
+* `<skull>` accepts a player name, a UUID (unique id), a Base64 value, or a `texture.minecraft.net` URL
 
 #### Example
 ```yaml
@@ -152,7 +153,7 @@ per-player-skull:
 * `xsound: <sound> [volume] [pitch]`
 
 #### Description
-* This action will send the `<sound>` to the player
+* This action sends the `<sound>` to the player
 * You can specify the `[volume]` and the `[pitch]` of the `<sound>`. Those are optional
 
 #### Example

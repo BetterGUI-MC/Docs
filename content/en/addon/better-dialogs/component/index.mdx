@@ -3,4 +3,11 @@ title: Component
 description: "Reference the components that make up a dialog, including text, items, inputs and actions."
 ---
 
-Documentation of the various components of a dialog
+A component is one entry below `menu-settings` in a dialog menu. The name of the entry is the name of the component, and its `type` decides what it does. Together, the components make up the body and the buttons of the dialog.
+
+- [Text](/addon/better-dialogs/component/text): displays a text message.
+- [Item](/addon/better-dialogs/component/item): displays an item, with an optional description.
+- [Input](/addon/better-dialogs/component/input): collects a value from the player.
+- [Action](/addon/better-dialogs/component/action): adds a button that runs something when clicked.
+
+If you do not set `type`, the component is a text component. See [Menu](/addon/better-dialogs/menu) for the `menu-settings` section that every dialog needs.

@@ -3,13 +3,17 @@ title: Requirement Set
 description: "Combine multiple requirements into a reusable set."
 ---
 
-* A requirement set is a set of requirements that the player are required to pass before doing actions.
-* It consists of:
-  * The [Requirements](/requirement).
-  * `success-action` (`success-command`): the [Action](/action) when the player passes all requirements.
-  * `fail-action` (`fail-command`): the [Action](/action) when the player doesn't pass any of the requirements.
-* You can set multiple sets of requirements.
-  * The plugin will check for one set that the player meet its requirements. If none of the sets is matched, these are simply passed as failed and the actions will not be executed.
+A requirement set is a group of requirements that the player must pass before the actions run. It also holds the actions that run when the requirements pass and when they fail.
+
+A requirement set consists of:
+
+* The [Requirements](/requirement) themselves.
+* `success-action` (`success-command`): the [Action](/action) that runs when the player passes all requirements in the set.
+* `fail-action` (`fail-command`): the [Action](/action) that runs when the player fails one of the requirements in the set.
+
+You can define multiple requirement sets for the same click type. They are checked in order and the player only needs to pass one of them: the first set the player passes runs its `success-action`, while each set the player fails runs its own `fail-action`. If the player passes no set, the requirements count as failed and the actions of the button do not run.
+
+Requirement sets live under `click-requirement` (one group of sets per click type) and under `view-requirement` (whether the player can see the button or the menu). You can also put a `fail-action` (`fail-command`) directly under the requirement section; it runs when the player passes none of the sets.
 
 ## Format
 

@@ -3,7 +3,7 @@ title: Player List Mask
 description: "List online players as paginated buttons, one button per player."
 ---
 
-This mask is similar to [Button Paginated Mask](./button-paginated). The only difference is that this mask will fetch all online players and display each of them as a [Button](/button).
+This mask builds the button list from the players on the server and paginates it, like the [Button Paginated Mask](./button-paginated). Each player becomes one [button](/button), so you write the button once and read the player's data in it.
 
 ## Format
 
@@ -31,16 +31,16 @@ mask-name:
 
 ## Note
 
-* `cycle`: Whether the buttons should cycle when you reach the end of the page. If this is set to `true`, then when you reach the end of the page, it will go back to the first page. If this is set to `false`, then when you reach the end of the page, it will stop at the last page.
-* `signal`: The signal name used by actions to change the page.
-* `view-self`: Whether the mask will display the player that opens then menu.
-* `view-offline`: Whether the mask will display all offline players instead of just online ones.
-* `player-condition`: The list of [Condition Requirement](/requirement/condition) that the player must meet to appear in the list.
-* `viewer-condition`: The list of [Condition Requirement](/requirement/condition) that the viewer must meet to see the player's button.
-* The difference between `player-condition` and `viewer-condition` is that the `player-condition` will be checked for each online players to gather the list of "passed" players to display in the menu, while `viewer-condition` will be checked between the viewer (who opens the menu) and the player in the "passed" players to determine if the viewer can see the player in the menu.
-* `button`: The [Button](/button) to be displayed for each players.
-* `player-update`: The ticks to wait before the player list is refreshed.
-* `viewer-update`: The ticks to wait before the "passed" player list from the viewer view is refreshed.
+* `cycle`: whether the pages wrap around. If this is set to `true`, going past the last page returns to the first one. If it is `false`, the page stops at the end. It defaults to `false`.
+* `signal`: the signal name used by actions to change the page. If you do not set it, the name of the mask is used.
+* `slot`: the slots that make up one page.
+* `view-self`: whether the mask shows the button of the player who opened the menu. It defaults to `true`.
+* `view-offline`: whether the mask uses all offline players instead of only the online ones. It defaults to `false`.
+* `player-condition`: the list of [Condition Requirement](/requirement/condition) that a player must meet to appear in the list. It is checked for every player on the server.
+* `viewer-condition`: the list of [Condition Requirement](/requirement/condition) that the viewer must meet to see a player's button. It is checked for the viewer of the menu, and you can compare the viewer with a player by using the `{current_player_*}` variables described below.
+* `button`: the [Button](/button) that is displayed for each player.
+* `player-update`: the ticks to wait before the player list is refreshed.
+* `viewer-update`: the ticks to wait before the visible part of the list is refreshed.
 
 ## Action
 
@@ -50,14 +50,14 @@ mask-name:
 
 ## Player Variable
 
-* It's possible to define variables for each players in the list in `player-condition` and `button`
-* To do that, the mask introduces 2 new variables:
-  * `{current_player_<variable_name>}` to fetch the variable `<variable_name>` of the target player
-    * Example:
-      * `{player}` -> `{current_player}`
-      * `{ping}` -> `{current_player_ping}`
-      * `{exp_to_level}` -> `{current_player_exp_to_level}`
-  * `{current_player_papi_<placeholder_name>}` to fetch the PlaceholderAPI's placeholder `<placeholder_name>` of the target player
+You can use a player's own variables in `player-condition` and in `button`. The mask provides two variables for that:
+
+* `{current_player_<variable_name>}` gives the `<variable_name>` of the target player
+  * Example:
+    * `{player}` -> `{current_player}`
+    * `{ping}` -> `{current_player_ping}`
+    * `{exp_to_level}` -> `{current_player_exp_to_level}`
+* `{current_player_papi_<placeholder_name>}` gives the PlaceholderAPI placeholder `<placeholder_name>` of the target player
 
 ## Example
 

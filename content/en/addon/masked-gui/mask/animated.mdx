@@ -3,7 +3,7 @@ title: Animated Mask
 description: "Cycle through a list of masks on a timer to animate the buttons in a menu."
 ---
 
-Similar to [Animated Button](/button/animated), this mask iterates through a list of masks and displays them in a sequence to create an animation.
+Like the [Animated Button](/button/animated), this mask shows one child at a time and cycles through the whole list on a timer, which animates the layout itself. Each child is one frame, and a frame can be any mask type.
 
 ## Format
 
@@ -21,9 +21,11 @@ mask-name:
 
 ## Note
 
-* `update`: The number of ticks between each frame.
+* `update`: the number of ticks each frame is shown before the mask moves to the next frame.
 
 ## Example
+
+This example repaints the whole menu with three colours.
 
 ```yaml
 demo-slot:
@@ -45,6 +47,8 @@ demo-slot:
 ```
 
 ![Animated 1](animated/animated-1.gif)
+
+Each frame can also cover a different row, which looks like a wipe.
 
 ```yaml
 demo-slot:
@@ -78,6 +82,8 @@ demo-slot:
 ```
 
 ![Animated 2](animated/animated-2.gif)
+
+Frames can use other mask types too. Here each frame is a [Multi-Slot Mask](./multi-slot) that shifts two colours by one slot.
 
 ```yaml
 demo-slot:

@@ -3,8 +3,10 @@ title: Action
 description: "Actions that run when a button is clicked or a menu opens."
 ---
 
-* Actions are used when you want to execute something on certain events (broadcast everyone when the player clicked the button, etc).
-* There are many built-in types of actions (Check the sidebar). A developer can also create his own action and register to this plugin.
+Actions are the commands BetterGUI runs when something happens in a menu, such as a player clicking a button or opening a menu. You write them as a list, for example in the `COMMAND` of a button or in the `open-action` and `close-action` of a menu.
+
+* Actions in the same list run one after another, in the order you write them.
+* BetterGUI ships with many built-in action types (see the sidebar). A developer can also create a custom action and register it with the plugin.
 
 ## Example
 ```yaml

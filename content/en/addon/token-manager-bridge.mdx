@@ -6,12 +6,14 @@ source: "https://github.com/BetterGUI-MC/TokenManagerBridge/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/TokenManagerBridge/"
 ---
 
+This addon connects BetterGUI with [TokenManager](https://www.spigotmc.org/resources/tokenmanager.8610/): you can show the player's tokens, give tokens, and use tokens as a requirement in your menus.
+
 :::warning
 Depend: [TokenManager](https://www.spigotmc.org/resources/tokenmanager.8610/)
 :::
 
 ## Variable
-* `{tokens}` gets the tokens the player having
+* `{tokens}` gets the number of tokens the player has
 
 ## Action
 
@@ -44,7 +46,7 @@ token:
 
 ### Description
 * This requirement checks if the player has at least `<value>` tokens
-* You can set the `take` value (`true` or `false`) to allow/disallow the plugin to take the tokens of the player alter checking successfully
+* You can set the `take` value (`true` or `false`) to allow or disallow the plugin to take the tokens from the player after a successful check. It defaults to `true`, so the plain `token: <value>` form takes the tokens.
 
 ### Example
 ```yaml

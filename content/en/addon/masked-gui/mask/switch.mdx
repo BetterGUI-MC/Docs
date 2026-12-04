@@ -3,13 +3,13 @@ title: Switch Mask
 description: "Store a list of masks and switch to a specific one through a signal."
 ---
 
-This mask allows you to store a list of masks. Then you can make it switch to a specific mask from that list.
+A switch mask stores a list of child masks and shows one of them at a time. Other buttons can change which child is shown with the `set-mask` action, which makes the mask useful for tabs or for a page selector where every page has its own layout.
 
 ## Format
 
 ```yaml
 mask-name:
-  mask: hybrid
+  mask: switch
   signal: <signal>
   default: <mask-name>
   child:
@@ -22,14 +22,16 @@ mask-name:
 
 ## Note
 
-* `signal`: The signal name used by actions to switch the mask.
-* `default`: The name of the mask from the `child` section used as a default mask. If it's not set, the default mask will be empty.
+* `signal`: the signal name used by actions to switch the mask. If you do not set it, the name of the mask is used.
+* `default`: the name of the child mask that is shown when the player opens the menu. If you do not set it, the mask shows nothing until a `set-mask` action arrives.
 
 ## Action
 
 * `set-mask(<signal>): <mask>`: Switch the mask to `<mask>`
 
 ## Example
+
+Every child is a pattern mask that draws one digit, and the buttons at the bottom switch between them.
 
 ```yaml
 demo-slot:

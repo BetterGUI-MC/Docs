@@ -3,7 +3,7 @@ title: Pattern Mask
 description: "Draw buttons on a grid using a pattern layout."
 ---
 
-It is a mask that allows you to create a pattern of buttons. The [Buttons](/button) are elements that can be used to draw on a grid-like pattern.
+A pattern mask draws buttons on a grid. You describe the grid with a list of strings, one string per row, and map each character to a button in `child`. It is the easiest way to draw a frame, a shape or a layout that does not follow a plain rectangle.
 
 ## Format
 
@@ -26,10 +26,14 @@ mask-name:
 
 ## Note
 
-* `pattern`: The pattern that will be drawn. The pattern is a list of strings. Each string represents a row of the pattern. The length of each string must be the same. The character in the string represents the button that will be drawn on that position. The character must be unique.
-* The name of each button in the `child` section is the character that is used to draw on the pattern. The character must be unique.
+* `pattern`: the grid to draw. Each string is one row, and each character in it is the button drawn on that position.
+* The name of each button in the `child` section is the character it draws, so `x` draws every `x` of the pattern. Only the first character of the name is used, which is how `' '` stands for a space.
+* Keep all strings the same length so the rows line up.
+* Characters with no matching button are skipped, so those slots stay empty.
 
 ## Example
+
+This pattern draws a frame around the menu.
 
 ```yaml
 demo-slot:
@@ -48,6 +52,8 @@ demo-slot:
 ```
 
 ![Pattern 1](pattern/pattern-1.png)
+
+This pattern uses four buttons: `x` for the frame, `' '` for the inside, and `1` and `2` for the contents.
 
 ```yaml
 demo-slot:

@@ -3,7 +3,7 @@ title: Key-Value List Mask
 description: "Turn a list of key-value pairs into one paginated button per entry."
 ---
 
-This mask is similar to [Button Paginated Mask](./button-paginated), but you can specify a list of map-like values and display each of them as a [Button](/button).
+This mask builds the button list from a list of maps and paginates it like the [Button Paginated Mask](./button-paginated). Each map becomes one [button](/button), and every key of the map is available as a variable inside the button, so one button definition can give each entry its own material, name and lore.
 
 ## Format
 
@@ -35,13 +35,14 @@ mask-name:
 
 ## Note
 
-* `cycle`: Whether the buttons should cycle when you reach the end of the page. If this is set to `true`, then when you reach the end of the page, it will go back to the first page. If this is set to `false`, then when you reach the end of the page, it will stop at the last page.
-* `signal`: The signal name used by actions to change the page.
-* `viewer-condition`: The list of [Condition Requirement](/requirement/condition) that the viewer must meet to see the button.
-* `value`: The list of map-like values
-* `button`: The [Button](/button) to be displayed for each values.
-* `value-update`: The ticks to wait before the value list is refreshed.
-* `viewer-update`: The ticks to wait before the "passed" value list from the viewer view is refreshed.
+* `cycle`: whether the pages wrap around. If this is set to `true`, going past the last page returns to the first one. If it is `false`, the page stops at the end. It defaults to `false`.
+* `signal`: the signal name used by actions to change the page. If you do not set it, the name of the mask is used.
+* `slot`: the slots that make up one page.
+* `viewer-condition`: the list of [Condition Requirement](/requirement/condition) that the viewer must meet to see the button.
+* `value`: the list of maps. Each map becomes one button.
+* `button`: the [Button](/button) that is displayed for each map.
+* `value-update`: the ticks to wait before the value list is refreshed.
+* `viewer-update`: the ticks to wait before the visible part of the list is refreshed.
 
 ## Action
 
@@ -51,8 +52,8 @@ mask-name:
 
 ## Variable
 
-* On `button`, you can use a key to get the value from the `value` list by using the variable `{key_<name>}`
-* For examples: With this `value` list
+Inside `button`, you can read a key of the current map with the variable `{key_<name>}`. For example, with this `value` list:
+
 ```yaml
 value:
 - material: red_stained_glass_pane
@@ -60,10 +61,13 @@ value:
 - material: green_stained_glass_pane
   name: "Button 2"
 ```
-  * You can use `{key_material}` to get the `material` part of the value
-  * You can use `{key_name}` to get the `name` part of the value
+
+* `{key_material}` is the `material` of the current entry.
+* `{key_name}` is the `name` of the current entry.
 
 ## Example
+
+Each map supplies the material and the name of one button.
 
 ```yaml
 # The paginated mask

@@ -3,7 +3,9 @@ title: Predicate Button
 description: "Show one button when requirements are met, or a fallback button otherwise."
 ---
 
-This is a conditional button which displays the button if the requirements are met, or the fallback button otherwise.
+This is a conditional button. It displays the main button when the requirements are met, and the fallback button when they are not.
+
+Use it to show a different item to players who do or do not meet a [Requirement](/requirement), for example a locked and an unlocked version of the same entry.
 
 ## Format
 
@@ -46,13 +48,15 @@ button-name:
 
 ## Note
 
-* `view-requirement`: the [Requirement](/requirement) to check before displaying the [Button](/button).
-* `button`: the [Button](/button) to show if the `view-requirement` are met.
-* `fallback`: the fallback [Button](/button) to show if the `view-requirement` are not met.
-* `click-requirement`: the pairs of [Click Type](/misc/click) & [Requirement](/requirement) to check when the button is clicked.
-* `check-only-on-creation`: whether to only check `view-requirement` when the menu is opened.
+* `view-requirement`: the [Requirement](/requirement) to check before the [Button](/button) is displayed.
+* `button`: the [Button](/button) to show if the `view-requirement` is met.
+* `fallback`: the fallback [Button](/button) to show if the `view-requirement` is not met.
+* `click-requirement`: the pairs of [Click Type](/misc/click) and [Requirement](/requirement) to check when the button is clicked.
+* `check-only-on-creation`: whether to stop checking `view-requirement` for a player once it has been met.
 
 ## Example
+
+This example checks the `bettergui.test` permission when the button is clicked. If the player has the permission, the button's command runs. Otherwise, the `fail-command` of the `click-requirement` runs instead.
 
 ```yaml
 permission:
@@ -73,6 +77,8 @@ permission:
       - 'message will be displayed.'
     ID: iron bars
 ```
+
+This example swaps the displayed item based on the player's level. The player sees the main button when `view-requirement` is met, and the fallback button otherwise.
 
 ```yaml
 level-view-requirement:

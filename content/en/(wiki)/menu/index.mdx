@@ -3,12 +3,23 @@ title: Menu
 description: "Menu settings and the available menu types."
 ---
 
-* Menus are what BetterGUI is for. It's the thing displayed to the player.
-* There are many built-in types of Menu (Check the sidebar). A developer can also make his own menu and register to the plugin.
-* Generally, a menu contains 2 sections: `menu-settings` and [**Button**](/button)
-* You can set the type of menu by setting the `menu-type` value in the `menu-settings` section
+## Overview
+
+Menus are what BetterGUI is for. A menu is the thing displayed to the player, and it is defined by one YAML file in the `menu` folder.
+
+* There are many built-in menu types (check the sidebar). A developer can also make a custom menu type and register it to the plugin.
+* Generally, a menu contains two sections: `menu-settings` and one or more [**Buttons**](/button).
+* You set the menu type with the `menu-type` value in the `menu-settings` section. If you leave it out, the menu is a [Simple Menu](/menu/simple).
+* `menu-settings` also holds the options shared by most menu types, such as `name`, `rows`, `command`, `permission`, `open-action`, `close-action` and `view-requirement`.
+
+The built-in menu types are:
+
+* [Simple Menu](/menu/simple): the default chest-like inventory.
+* [Addon Downloader](/menu/addon): lists the available addons and installs them.
+* [Predicate Menu](/menu/predicate): opens the first menu whose requirements are met.
 
 ## Example
+
 ```yaml
 menu-settings:
   name: '&c&lExample Menu'
@@ -31,3 +42,5 @@ spawn-cmd:
   POSITION-X: 1
   POSITION-Y: 2
 ```
+
+In this example, `/menu` opens the menu, `name` is the title of the inventory, `rows: 6` makes it a full-size chest, and `spawn-cmd` is a single button that runs `/spawn` as the player who clicks it.

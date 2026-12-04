@@ -3,7 +3,7 @@ title: Material Argument
 description: "Handle material arguments passed to menu commands."
 ---
 
-This is a processor to handle the argument of Material
+The `material` processor reads one command argument as a material name, such as `diamond_sword`. `material` and `item` are aliases. It consumes a single argument and exposes the material name as the variable `{arg_<name>}`.
 
 ## Format
 
@@ -25,8 +25,8 @@ menu-settings:
 
 ## Note
 
-* `action`: the [Action](/action) to be called when the argument length is not enough
-* `invalid-action`: the [Action](/action) to be called when the argument is invalid
+* `action`: the [Action](/action) to run when the argument is missing
+* `invalid-action`: the [Action](/action) to run when the argument is not a valid material
 
 ## Example
 

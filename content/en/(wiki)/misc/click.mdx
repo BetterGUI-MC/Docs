@@ -3,11 +3,11 @@ title: Click Type
 description: "Click types available for button actions."
 ---
 
-* You may notice, in the example menu, there are some weird values in `command` (`action`) and `click-requirement`.
-* What are those `left`, `right`, `middle` and `default`?
-* Those are called Click Type. It indicates the different behaviors of the button on different click types (left-click, right-click, middle-click, etc).
-* [List of Click Type](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/inventory/ClickType.html)
-* Along with the click types, you can set a `default` click type, whose behaviors will be set on all available click types.
+In `command` (`action`) and `click-requirement`, the key can be a click type. A click type tells BetterGUI which mouse action the value belongs to, so a button can do one thing on left-click and another on right-click.
+
+* The available click types are the names in the [list of Click Types](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/inventory/ClickType.html) (for example `left`, `right` and `middle`).
+* You can also set a `default` click type. Its behavior is used for every click type you do not set explicitly.
+* If you use a plain string or list instead of a click type map, the same value applies to all click types.
 
 ## In `action`
 
@@ -23,6 +23,8 @@ COMMAND:
 ```
 
 ## In `click-requirement`
+
+If the section has no click type keys, the same requirements are checked for every click type.
 
 ```yaml
 click-requirement:
@@ -45,5 +47,5 @@ click-requirement:
 ## `NUMBER_KEY` with number key
 
 * **The format**: `NUMBER_KEY_<0-8>`
-* You can set the `NUMBER_KEY` click type with a number key (from `0` to `8`, specify the `1` to `9` number key)
-* This requires [`use-modern-click-type`](/basic/config) to be enabled
+* You can set the `NUMBER_KEY` click type with a number key: `NUMBER_KEY_0` matches the `1` key, `NUMBER_KEY_1` matches the `2` key, and so on up to `NUMBER_KEY_8` for the `9` key.
+* This requires [`use-modern-click-type`](/basic/config) to be enabled. When it is disabled, a number key click is matched by the plain `NUMBER_KEY` click type instead.

@@ -3,7 +3,7 @@ title: Custom Form
 description: "Build a Bedrock form that combines labels, inputs, dropdowns and sliders."
 ---
 
-This is a complex form with a list of input components.
+A custom form combines several components in one form: labels, text inputs, dropdowns, sliders, step sliders, switches and a submit button. Use it when the player has to fill in information, such as a registration form.
 
 ## Format
 
@@ -216,12 +216,30 @@ button1:
 
 ### Component
 
+Each entry below `menu-settings` is a component. Set `type` to one of the following values:
+
+* `label`: a line of text that the player cannot edit.
+* `input`: a text field. Options: `text`, `placeholder` and `default`.
+* `dropdown`: a dropdown list. Options: `text`, `option` and `default`, where `default` is the index of the selected option.
+* `slider`: a slider. Options: `text`, `min`, `max`, `step` and `default`.
+* `step`: a step slider. Options: `text`, `option` and `default`, where `default` is the index of the selected option.
+* `switch`: a toggle. Options: `text`, `default`, `on-true` and `on-false`.
+* `submit`: the button that sends the form. Options: `text`, `action` and `click-requirement`.
+
+### Button
+
 * `action`: the [Action](/action) when the button is clicked.
 * `click-requirement`: the [Requirement](/requirement) to check when the button is clicked. If it is not met, the `action` will not be executed.
 
+### View Requirement
+
+You can add `view-requirement` to any component to show it only when the player meets the requirement. See [View Requirement](/addon/better-forms/view-requirement) for an example.
+
 ### Variable
 
-You can get the value of the component by using the format `{form_<component>}`, where `<component>` is the name of the component in the config. For example, use `{form_username}` to get the value of the component named `username`.
+You can get the value of a component with the format `{form_<component>}`, where `<component>` is the name of the component in the config. For example, use `{form_username}` to get the value of the component named `username`.
+
+A `dropdown` and a `step` component return the text of the selected option, a `slider` component returns the selected number, and a `switch` component returns the value of `on-true` or `on-false` (`true` and `false` by default).
 
 ## Example
 

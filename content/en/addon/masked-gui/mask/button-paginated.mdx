@@ -3,7 +3,7 @@ title: Button Paginated Mask
 description: "Split a long list of buttons across pages inside a single mask."
 ---
 
-This is a mask that allows you to paginate [Buttons](/button). This is useful when you have a lot of buttons and you want to split them into multiple pages.
+This mask splits a long list of [buttons](/button) into pages. The slots you give it hold one page, so the number of slots sets how many buttons fit on a page: the first page shows the first buttons, the second page the next ones, and so on. Use it for a shop page, a list of rewards or any other list that does not fit in one menu.
 
 ## Format
 
@@ -23,8 +23,9 @@ mask-name:
 
 ## Note
 
-* `cycle`: Whether the buttons should cycle when you reach the end of the page. If this is set to `true`, then when you reach the end of the page, it will go back to the first page. If this is set to `false`, then when you reach the end of the page, it will stop at the last page.
-* `signal`: The signal name used by actions to change the page.
+* `cycle`: whether the pages wrap around. If this is set to `true`, going past the last page returns to the first one. If it is `false`, the page stops at the end. It defaults to `false`.
+* `signal`: the signal name used by actions to change the page. If you do not set it, the name of the mask is used.
+* `slot`: the slots that make up one page.
 
 ## Action
 
@@ -33,6 +34,8 @@ mask-name:
 * `set-page(<signal>): <page>`: Changes the page to `<page>`.
 
 ## Example
+
+This example has 11 buttons and 7 slots, which makes two pages. The two arrow buttons send the `next-page` and `previous-page` actions with the same signal.
 
 ```yaml
 # The paginated mask

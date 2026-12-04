@@ -1,9 +1,9 @@
 ---
 title: One-Time Animated Mask
-description: "Play an animation once and hold the last frame instead of looping back."
+description: "Play an animation once instead of looping it."
 ---
 
-This is a special type of [Animated Mask](./animated) that only plays once. It will not loop back to the first frame after it reaches the last frame.
+This is a special type of [Animated Mask](./animated) that plays once. It does not loop back to the first frame when it reaches the last one. Use it for an opening animation or for an effect that should only play once per viewing.
 
 ## Format
 
@@ -22,7 +22,8 @@ mask-name:
 
 ## Note
 
-* `keep-last`: Whether the last frame will be kept after the animation is finished. The default value is `false`.
+* `update`: the number of ticks each frame is shown.
+* `keep-last`: whether the last frame stays on the screen after the animation ends. The default value is `false`, which leaves the mask empty at the end.
 
 ## Example
 

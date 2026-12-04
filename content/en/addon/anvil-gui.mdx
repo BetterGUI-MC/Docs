@@ -6,7 +6,10 @@ source: "https://github.com/BetterGUI-MC/AnvilGUI/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/job/AnvilGUI/"
 ---
 
+This addon adds the `anvil` menu type: an Anvil GUI whose only purpose is to collect text from the player. The input is available through the `{anvil_input}` menu variable.
+
 ## Format
+
 ```yaml
 # Settings
 menu-settings:
@@ -56,7 +59,7 @@ right-button:
   modifier3: <value3>
   ...
 
-# Left Button (for simplier menu)
+# Output button (for simpler menu)
 button:
   modifier1: <value1>
   modifier2: <value2>
@@ -65,13 +68,16 @@ button:
 ```
 
 ## Description
-* This is a special menu type only for getting inputs.
-* In this menu type, the addon only apply ONE icon.
+
+* This is a special menu type whose only job is to read text from the player.
+* The menu shows a single output icon. You can also set a `left-button` and a `right-button` for the other two slots.
 
 ## Note
-* The `complete-action` and `close-action` use the [Action](/action) value.
-* The `left-button`, `right-button` and `button` use the [Button](/button) value.
-* The menu will register a [Menu Variable](/misc/variable#menu-variables) named `{anvil_input}` to get the player's input.
+
+* `complete-action` and `close-action` use the [Action](/action) value.
+* `left-button`, `right-button` and `button` use the [Button](/button) value.
+* The menu registers a [Menu Variable](/misc/variable#menu-variables) named `{anvil_input}` that holds the player's input. Use it in `complete-action`, because the input is stored when the player clicks the output slot.
+* `text` is the text that is pre-filled in the input field when the menu opens.
 
 ## Example
 ```yaml

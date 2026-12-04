@@ -3,7 +3,7 @@ title: Simple Form
 description: "Create a form that lists buttons players can choose from."
 ---
 
-This is a form with a list of buttons.
+A simple form lists buttons that the player can choose from. Each button can have a text, an image and its own actions. Use it as a menu of options.
 
 ## Format
 
@@ -99,6 +99,8 @@ button3:
 
 ### Menu Settings
 
+* `title`: the title of the form.
+* `content`: the text shown above the buttons. You can also write it as a list of lines.
 * `open-action`: the [Action](/action) when the menu is opened.
 * `close-action`: the [Action](/action) when the menu is closed.
 * `invalid-action`: the [Action](/action) when the player does something invalid.
@@ -108,10 +110,11 @@ button3:
 
 ### Button
 
+* `text`: the text of the button.
 * `action`: the [Action](/action) when the button is clicked.
 * `click-requirement`: the [Requirement](/requirement) to check when the button is clicked. If it is not met, the `action` will not be executed.
-* `path`: the path to the image displayed in the button. The `path` is mostly for texture packs
-* `url`: the URL to the image displayed in the button.
+* `path`: the path to the image displayed in the button. The `path` is mostly for texture packs.
+* `url`: the URL of the image displayed in the button.
 
 ## Example
 

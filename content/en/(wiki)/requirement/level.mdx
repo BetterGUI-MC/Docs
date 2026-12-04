@@ -3,7 +3,7 @@ title: Level Requirement
 description: "Check that the player's level is at least the required value."
 ---
 
-The requirement to check if the level of the player is higher or equal to the specific level
+This requirement checks that the player's level is at least the given value. You can also take those levels from the player once the check passes.
 
 ## Format
 
@@ -18,7 +18,8 @@ level:
 
 ## Note
 
-* You can specify the `take` value (`true` or `false`) to allow/disallow the plugin to take the level of the player alter checking successfully
+* Set `take` to `true` or `false` to allow or disallow the plugin to take the levels from the player after a successful check.
+* `take` defaults to `true`, so `level: 5` also takes 5 levels from the player when the check passes. Use the `value`/`take` form with `take: false` when you only want to check the level.
 
 ## Example
 

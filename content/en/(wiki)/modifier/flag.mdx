@@ -3,7 +3,7 @@ title: Item Flag
 description: "Add item flags that hide parts of the item tooltip."
 ---
 
-This modifier will add the flags to the item.
+The `flag` modifier adds item flags to the item. Item flags hide parts of the item tooltip without changing the item's data; for example, `HIDE_ENCHANTS` hides the enchantment lines of an enchanted item. `flag`, `item-flag`, `itemflag`, `item-flags`, and `itemflags` are aliases.
 
 ## Format
 
@@ -46,6 +46,7 @@ item-flag:
 ## Note
 
 * [List of flags](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html).
+* Write `all` as an entry to add every available flag at once.
 
 ## Example
 

@@ -6,7 +6,10 @@ source: "https://github.com/BetterGUI-MC/ASCII-Placeholders/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/ASCII-Placeholders/"
 ---
 
+This addon adds static symbol placeholders to every text in BetterGUI. You list the symbols you want in the addon's `config.yml`, then use them as `{ascii_<name>}`, which is handy for hearts, stars and arrows that the server font cannot type.
+
 ## Config.yml
+
 ```yaml
 # This is the config for all static variables
 # Format: {ascii_<name_of_variable>}
@@ -30,4 +33,5 @@ download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/ASCII-Placeholde
 ```
 
 ## Variable
-* `{ascii_<name>}` gets the value (symbol) from the `config.yml` at the key `<name>`
+
+* `{ascii_<name>}` returns the symbol stored under the key `<name>` in the `config.yml`. For example, `{ascii_cross}` returns `✠` and `{ascii_arrow_right}` returns `➡`.

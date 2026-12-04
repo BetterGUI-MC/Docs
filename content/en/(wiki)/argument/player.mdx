@@ -3,7 +3,7 @@ title: Player Argument
 description: "Handle player-name arguments passed to menu commands."
 ---
 
-This is a processor to handle the argument for Player Name
+The `player` processor reads one command argument as a player name, such as `Notch`. It consumes a single argument and exposes the player as the variable `{arg_<name>}`. You can also read data from that player, as described in Targeted Variables below.
 
 ## Format
 
@@ -26,13 +26,13 @@ menu-settings:
 
 ## Note
 
-* `online-only`: whether to check if the player is online. If `true`, then only the online players are given to the suggestion list
-* `action`: the [Action](/action) to be called when the argument length is not enough
-* `invalid-action`: the [Action](/action) to be called when the argument is invalid
+* `online-only`: whether to check if the player is online. If `true`, only online players are given to the suggestion list. Defaults to `false`.
+* `action`: the [Action](/action) to run when the argument is missing
+* `invalid-action`: the [Action](/action) to run when the argument cannot be resolved to a player, for example an unknown name with `online-only: true`
 
 ## Targeted Variables
 
-You can fetch the [Variable](/misc/variable) for the target player argument by using this format:
+You can fetch a [Variable](/misc/variable) of the target player by using this format:
 ```
 {arg_<processor_name>_<variable_name>}
 ```
@@ -40,10 +40,10 @@ For PlaceholderAPI's placeholders, use this format:
 ```
 {arg_<processor_name>_papi_<placeholder_without_brackets>}
 ```
-For example (given that your argument processor name is `target`):
-- `{level}` will be `{arg_target_level}`
-- `{uuid}` will be `{arg_target_uuid}`
-- `%player_gamemode%` will be `{arg_target_papi_player_gamemode}`
+For example, given that your argument processor name is `target`:
+- `{level}` becomes `{arg_target_level}`
+- `{uuid}` becomes `{arg_target_uuid}`
+- `%player_gamemode%` becomes `{arg_target_papi_player_gamemode}`
 
 ## Example
 

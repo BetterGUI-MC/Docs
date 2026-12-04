@@ -3,10 +3,12 @@ title: NBT
 description: "Apply NBT data or data components to the item."
 ---
 
-This modifier will apply the NBT data to the item.
+This modifier applies NBT data (or, on 1.20.5 and newer, data components) to the item. Use it when the settings you need are not covered by the other modifiers, such as custom model data, dyed leather colors, or raw NBT.
+
+The **Legacy** tab shows the NBT format used by older server versions. The **Data Component** tab shows the component format used by 1.20.5 and newer. Pick the tab that matches your server version.
 
 :::warning
-This modifier will reset all item settings. Therefore, It's recommended to order the settings in the following pattern:
+This modifier resets all item settings. Therefore, order the settings in the following pattern:
 `ID (Material)`, `NBT`, `other item settings`.
 :::
 
@@ -66,15 +68,15 @@ colored-leather-chestplate:
 
 ## How to set NBT
 
-BetterGUI automatically converts YAML-structured NBT settings into valid SNBT (Stringified Named Binary Tag) format. The following section describes the structure and syntax required for proper NBT configuration.
+BetterGUI automatically converts YAML-structured NBT settings into valid SNBT (Stringified Named Binary Tag) format. The following sections describe the structure and syntax required for a proper NBT configuration.
 
 ### Basic Conversion Rules
 
-YAML structure mapping to NBT equivalents:
+YAML structures map to NBT equivalents like this:
 
-- **Objects** → NBT compound tags (denoted by curly brackets `{}` in SNBT)
-- **Lists** → NBT list/array tags (denoted by square brackets `[]` in SNBT)  
-- **Key-value pairs** → individual NBT entries
+- **Objects** become NBT compound tags (curly brackets `{}` in SNBT).
+- **Lists** become NBT list or array tags (square brackets `[]` in SNBT).
+- **Key-value pairs** become individual NBT entries.
 
 #### Example 1: Primitive Value
 
@@ -130,13 +132,13 @@ nbt:
 
 ### Type Enforcement with Forced-Value Maps
 
-In basic scenarios, string and integer values are inferred automatically from their YAML representation. However, when incorporating [Variables](/misc/variable) into NBT values, explicit type specification becomes necessary.
+In basic scenarios, BetterGUI infers string and integer values from their YAML representation. However, when you use [variables](/misc/variable) in NBT values, you must specify the type explicitly.
 
-When a value is dynamic (contains a variable reference), use a forced-value map with `$type` and `$value` properties to explicitly declare the NBT data type. This ensures correct type conversion when the variable is resolved at runtime.
+When a value is dynamic (it contains a variable reference), use a forced-value map with the `$type` and `$value` properties to declare the NBT data type. This ensures the value is converted correctly when the variable is resolved at runtime.
 
 #### Example: Dynamic Enchantment Level
 
-To set an enchantment level based on a player variable `{level}`
+To set an enchantment level from the player variable `{level}`:
 
 ```yaml tab="Legacy" tab-group="nbt-mode"
 nbt:
@@ -174,7 +176,7 @@ The following data types are available for the `$type` property:
 - `int_array` - Array of integers
 - `long_array` - Array of longs
 
-For array types (`byte_array`, `int_array`, `long_array`), the `$value` must be specified as a list:
+For array types (`byte_array`, `int_array`, `long_array`), `$value` must be a list:
 
 ```yaml
 $type: "int_array"
@@ -186,7 +188,7 @@ $value:
 
 ### Raw SNBT Strings
 
-For advanced use cases, SNBT can be specified directly as a string value instead of using structured YAML. This bypasses automatic type inference and conversion, allowing direct SNBT syntax:
+For advanced use cases, you can write SNBT directly as a string value instead of using structured YAML. This bypasses automatic type inference and conversion, so you can use the full SNBT syntax:
 
 ```yaml tab="Legacy" tab-group="nbt-mode"
 nbt: "{CustomModelData:12,ench:[{lvl:2,id:sharpness},{lvl:1,id:unbreaking}]}"

@@ -6,7 +6,12 @@ source: "https://github.com/BetterGUI-MC/AdvancedCooldown/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/AdvancedCooldown/"
 ---
 
+This addon adds a cooldown requirement, so a menu button can only be clicked again after a set time. You define one or more named cooldowns in the addon's `config.yml`, then use the `advanced-cooldown` requirement to check and start them.
+
 ## Config.yml
+
+Every key is a cooldown name, and the value is its length in seconds. Names are used again in the requirement and in the variables.
+
 ```yaml
 # Format:
 # <name>: <value>
@@ -19,13 +24,15 @@ cooldown-999: 999
 ```
 
 ## Variable
-> `<name>` is the cooldown name from the `config.yml`
-* `advanced_cooldown_<name>`
+
+`<name>` is a cooldown name from the `config.yml`. Each variable returns the time left before the cooldown ends.
+
+* `advanced_cooldown_<name>` (milliseconds)
 * `advanced_cooldown_<name>_s` or `advanced_cooldown_<name>_seconds`
 * `advanced_cooldown_<name>_m` or `advanced_cooldown_<name>_minutes`
 * `advanced_cooldown_<name>_h` or `advanced_cooldown_<name>_hours`
 * `advanced_cooldown_<name>_format_<time-format>`
-    * Example Format: `advanced_cooldown_<name>_format_HH:mm:ss`
+    * Example: `advanced_cooldown_<name>_format_HH:mm:ss`
 
 ## Requirement
 
@@ -35,8 +42,8 @@ advanced-cooldown: <name>
 ```
 
 ### Description
-* This requirement will check if the player is not in a cooldown timer named `<name>`.
-* After checking the requirement, the addon will start the cooldown timer for the player.
+* The requirement passes when the player is not in the cooldown timer named `<name>`.
+* When the check passes, the addon starts the cooldown timer for that player, so the next check fails until the timer ends.
 
 ### Example
 ```yaml
@@ -66,7 +73,9 @@ advanced-cooldown:
 
 ## Time Format
 
-| character | duration element |
+The time format is used by `advanced_cooldown_<name>_format_<time-format>`.
+
+| Character | Duration element |
 | --- | --- |
 | y | years |
 | M | months |

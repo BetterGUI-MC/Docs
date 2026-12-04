@@ -1,9 +1,11 @@
 ---
 title: Dynamic Slot
-description: "Set a button slot from variables or math instead of a fixed number."
+description: "Set a mask position from variables or math instead of a fixed number."
 ---
 
-If you want to control the [Slot](/button/slot) interactively (i.e. use [variables](/misc/variable) in the slot, [add Math to the slot](/addon/eval-extra)), you can use `dynamic-slot` instead of the traditional `slot`
+Use `dynamic-slot` when the position of a mask must be worked out per player, for example when it depends on a [variable](/misc/variable) or on [math](/addon/eval-extra). The value is evaluated every time the mask is drawn, so the mask can move as the player's data changes.
+
+`dynamic-slot` understands the same format as [slot](/button/slot): one slot, a range, a comma-separated list or a [slot grid](/addon/masked-gui/slot-grid). You can also use `slot` and `dynamic-slot` in the same mask; the mask then covers the slots from both.
 
 ## Example
 
@@ -30,5 +32,7 @@ give-xp:
       success-action: "console: xp add {player} 10 points"
       fail-action: "console: xp 10 {player}"
 ```
+
+Here the slot is `{level} % 9`, so the mask always lands on the first row and moves along it as the player levels up.
 
 ![Dynamic Slot Demo 1](dynamic-slot/dynamic-slot-demo1.gif)

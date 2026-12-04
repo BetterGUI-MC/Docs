@@ -3,7 +3,7 @@ title: Material
 description: "Set the material of the item, with fallbacks for older versions."
 ---
 
-This modifier will set the material of the item.
+The `material` modifier sets the material of the item shown in the menu. `material`, `id`, and `mat` are aliases, so you can use whichever one fits your setup. `raw-material`, `raw-id`, and `raw-mat` also work.
 
 ## Format
 
@@ -16,7 +16,9 @@ mat: <material>
 ## Note
 
 * [List of Materials](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).
-* You can set multiple materials as a list for the plugin to check for one available material. This helps Setup Makers to support both old and new version of the material.
+* You can write the material name with spaces or underscores, so `diamond_sword` and `diamond sword` both work.
+* Add `:<durability>` after the material to set the durability at the same time, as in `skull_item:3`.
+* You can provide a list of materials instead of a single one. BetterGUI uses the first material that exists on the running server, which helps you support both older and newer server versions with the same menu.
 
 ## Example
 

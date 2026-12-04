@@ -3,17 +3,17 @@ title: Adventure Component
 description: "Format dialog text with MiniMessage, JSON or MiniPlaceholders variants."
 ---
 
-For some components that display Text (label, title, etc.), there are variants that can be used for advanced purposes.
+Components that display text, such as a `label` or a `title`, accept variants that format the text with MiniMessage or with raw JSON. The plain key always shows the text as it is, so the variants are optional.
 
-This page will provide the possible ways to use the Adventure Component.
+This page lists the available variants.
 
 ## MiniMessage
 
 > Support: PaperMC
 
-You can use MiniMessage to format text in your components by wrapping the key option in either the prefix `mini-` or the postfix `$`. For example:
-- `title` will be `mini-title` or `title$`
-- `label` will be `mini-label` or `label$`
+You can format text with MiniMessage by prefixing the key with `mini-` or by appending `$` to it. For example:
+- `title` becomes `mini-title` or `title$`
+- `label` becomes `mini-label` or `label$`
 
 ```yaml
 name:
@@ -23,7 +23,7 @@ name:
 
 ### MiniPlaceholders
 
-You can use the placeholders provided by MiniPlaceholders to display dynamic information in your components.
+If the MiniPlaceholders plugin is installed, you can use its placeholders to display dynamic information in your components.
 
 ```yaml
 ping:
@@ -35,15 +35,17 @@ ping:
 
 > Support: PaperMC, PacketEvents
 
-You can use JSON to format text in your components by wrapping the key option in either the prefix `json-`. For example:
-- `title` will be `json-title`
-- `label` will be `json-label`
+You can format text as JSON by prefixing the key with `json-`. For example:
+- `title` becomes `json-title`
+- `label` becomes `json-label`
 
 ```yaml
 json:
   type: text
   json-text: '["",{"text":"Welcome "},{"text":"to","italic":true},{"text":" BetterDialogs","bold":true,"color":"yellow"}]'
 ```
+
+The same prefixes work on options that hold a list of texts, such as `mini-options` or `json-options` of a select input.
 
 ## Example
 

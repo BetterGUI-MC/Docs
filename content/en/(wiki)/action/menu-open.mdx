@@ -3,13 +3,15 @@ title: Open Menu
 description: "Open a specific menu for the player, optionally bypassing its requirements."
 ---
 
-This action will open the specific menu.
+This action opens another menu for the player. Use it to connect menus, such as a main menu that opens a shop menu.
 
 ## Format
 
 * `open-menu: <menu_name>`
 * `open: <menu_name>`
 * `menu: <menu_name>`
+
+`<menu_name>` is the name of the menu file, including the `.yml` extension by default. Anything you write after the menu name is passed to the menu as arguments, for example `open: shop.yml vip` (see [Argument Processor](/argument)).
 
 ## Example
 
@@ -18,6 +20,6 @@ This action will open the specific menu.
 * `menu: test.yml`
 
 :::info
-You can bypass open requirements of the menu by adding `bypassChecks` to the action.
+You can bypass the open requirements of the target menu by adding `bypassChecks` to the action, which skips that menu's permission and `view-requirement` checks.
 For example: `open(bypassChecks): pvp.yml`
 :::

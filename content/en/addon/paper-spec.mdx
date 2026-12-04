@@ -7,7 +7,8 @@ download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/PaperSpec/"
 ---
 
 ## Description
-This addon add functions that only work on [PaperMC](https://papermc.io/) and its forks.
+
+This addon adds functions that only work on [PaperMC](https://papermc.io/) and its forks, such as MiniMessage titles, MiniMessage name and lore, and component actions. Because the addon depends on Paper APIs, it does not load on Spigot.
 
 :::warning
 Requirement: _Paper 1.19.4 or newer is required for this addon to work._
@@ -17,7 +18,7 @@ Requirement: _Paper 1.19.4 or newer is required for this addon to work._
 
 ### Menu Title
 
-Set the `creator` option of the `menu-settings` to be `mini-title`.
+Set the `creator` option of the `menu-settings` to `mini-title`.
 
 Then you can use [MiniMessage formatting](https://docs.adventure.kyori.net/minimessage/index.html) for the inventory title.
 
@@ -82,7 +83,7 @@ There are aliases for the modifiers. You can also use:
 1. `name$` for the `mini-name` modifier
 2. `lore$` for the `mini-lore` modifier
 
-Note that the legacy color codes (`&c`, `&3`) does not work in the new format.
+Note that the legacy color codes (`&c`, `&3`) do not work in the new format.
 
 #### Example
 ```yaml
@@ -102,7 +103,7 @@ minimessage:
 
 ### Action
 
-> `<type>`: The type of the component (`json`, `minimessage`, `legacy`)
+> `<type>`: The type of the component (`json`, `minimessage`, `legacy`). If you leave it out, `legacy` is used.
 
 * `paper-tell(<type>): <text>`: send the component text to the player
 * `paper-broadcast(<type>): <text>`: send the component text to all players
@@ -111,7 +112,7 @@ minimessage:
 
 ## [MiniPlaceholders](https://modrinth.com/plugin/miniplaceholders) support
 
-[MiniPlaceholders](https://modrinth.com/plugin/miniplaceholders) is supported in all settings that involve [MiniMessage formatting](https://docs.adventure.kyori.net/minimessage/index.html)
+If the [MiniPlaceholders](https://modrinth.com/plugin/miniplaceholders) plugin is installed, its placeholders are supported in all settings that involve [MiniMessage formatting](https://docs.adventure.kyori.net/minimessage/index.html).
 
 ### Example
 

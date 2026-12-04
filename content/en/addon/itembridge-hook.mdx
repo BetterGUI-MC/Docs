@@ -6,7 +6,7 @@ source: "https://github.com/BetterGUI-MC/ItemBridgeHook"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/ItemBridgeHook/"
 ---
 
-This addons add support for some plugins that generate custom items, through [UniItem](https://github.com/ProjectUnified/UniItem)
+This addon adds support for plugins that generate custom items, through [UniItem](https://github.com/ProjectUnified/UniItem). Once the item plugin is installed, you can use its items in your buttons with an item modifier.
 
 :::warning
 The item modifier is order-sensitive. You have to set it before other modifiers.
@@ -14,7 +14,7 @@ The item modifier is order-sensitive. You have to set it before other modifiers.
 
 ## Format
 
-All the Item Modifiers to get items from these item plugins are in the format
+Every item modifier that gets an item from these plugins has the format
 
 ```yaml
 <type>: <id>
@@ -22,7 +22,7 @@ All the Item Modifiers to get items from these item plugins are in the format
 
 Where `<type>` is the type of the item plugin, and `<id>` is the id of the item
 
-You can check the available `<type>` here: [Supported Plugins](https://github.com/ProjectUnified/UniItem#supported-plugins)
+You can check the available `<type>` here: [Supported Plugins](https://github.com/ProjectUnified/UniItem#supported-plugins). The generic `uniitem` (or `uni-item`) modifier is also registered and takes the full key, such as `iasurvival:ruby_block`.
 
 ## Example
 

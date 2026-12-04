@@ -6,6 +6,8 @@ source: "https://github.com/BetterGUI-MC/Converter/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/Converter/"
 ---
 
+This addon converts menus from other menu plugins into BetterGUI menus, so you can keep your existing work instead of rebuilding it by hand. It supports the plugins listed below.
+
 :::info
 This is a work-in-progress. More features will be added soon.
 :::
@@ -23,9 +25,13 @@ BetterGUI does not have conflict with other menus. Therefore, it's recommended t
 
 ## How to use
 
-0. **Don't delete your old plugin**
-1. [Download & Install the addon](/basic/addon)
-2. Start & Join your server
-3. Type `/convertmenu <plugin> [menu]`
+Keep the old plugin installed and enabled: the addon reads its menus during the conversion, so a converter is only available while that plugin is enabled.
+
+1. **Don't delete your old plugin**
+2. [Download & Install the addon](/basic/addon)
+3. Start & Join your server
+4. Type `/convertmenu <plugin> [menu]`
   * If you don't set the `[menu]`, the addon will convert all menus from your old menu plugin.
-4. The converted files will be in `plugins/BetterGUI/addon/Converter/<plugin>`
+5. The converted files will be in `plugins/BetterGUI/addon/Converter/<plugin>`
+
+The command needs the `bettergui.convertmenu` permission, which operators have by default.

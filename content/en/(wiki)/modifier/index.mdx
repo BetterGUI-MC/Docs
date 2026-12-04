@@ -3,8 +3,11 @@ title: Item Modifier
 description: "Item modifiers that change how a button's item looks."
 ---
 
-* Item Modifier is the property of an item. It describes what the final item should be.
-* There are a lot of built-in modifiers for items (Check the sidebar). A developer can also make his own modifier and register to the plugin.
+An item modifier is a key you add to a button to describe how its item should look. Each modifier sets one part of the item, such as the [material](/modifier/material), the [name](/modifier/name), or the [lore](/modifier/lore). You write modifiers next to `slot` and `id` in the button configuration, and the plugin combines all of them into the final item.
+
+BetterGUI ships with many built-in modifiers (see the sidebar). A developer can also create a custom modifier and register it with the plugin.
+
+The order of the modifiers matters for [NBT](/modifier/nbt), which resets item settings, so keep the order `ID` (material), `NBT`, then the other settings.
 
 ## Example
 ```yaml

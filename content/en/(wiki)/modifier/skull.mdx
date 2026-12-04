@@ -3,7 +3,7 @@ title: Skull
 description: "Set the skull texture from a player name, UUID, Base64 value or URL."
 ---
 
-This modifier will set the skull of the item.
+The `skull` modifier sets the owner or texture of a player head item, so you can show a specific player's skin in the menu. `skull`, `head`, and `skull-owner` are aliases. Use it together with the [material](/modifier/material) modifier set to `player_head`.
 
 ## Format
 
@@ -15,7 +15,9 @@ skull-owner: <skull-owner>
 
 ## Note
 
-* `<skull>` accepts a player name, an UUID (unique id), a Base64 value, or a `texture.minecraft.net` URL
+* `<skull>` accepts a player name, a UUID, a Base64 value, a Mojang texture hash, or a `textures.minecraft.net` URL.
+* The example below uses a player name. The commented lines show the UUID, URL, and Base64 forms of the same `skull` key. In that example, the outer `skull` key is the button name and the inner `skull` key is the modifier.
+* You can use [placeholders](/misc/variable) such as `{player}` to show a different head for each viewer.
 
 ## Example
 

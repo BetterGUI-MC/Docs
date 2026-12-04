@@ -6,7 +6,10 @@ source: "https://github.com/BetterGUI-MC/ItemGotcha/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/ItemGotcha/"
 ---
 
+This addon lets you define reusable items in a config file and then use them in any menu. Instead of copying the same material, name and lore into every button, you describe the item once in the addon's `config.yml` and refer to it by name in an action or a requirement.
+
 ## Config.yml
+
 ```yaml
 stone:
   id: STONE
@@ -23,11 +26,11 @@ advanced_stone:
 ```
 
 ### Create an item
+
 * The config should be easy if you are familiar with [**Button**](/button)
   and, particularly, [**Dummy Button**](/button/dummy)
-* Yes, you can think of the `config.yml` as a Menu setup, but with [**dummy buttons**](/button/dummy)
-* Therefore, if you want to make an item, you can set it up in the `config.yml` as how you did in your menu (Name,
-  Material, Lore, etc)
+* You can think of the `config.yml` as a menu setup, but with [**dummy buttons**](/button/dummy)
+* So to make an item, set it up in the `config.yml` the same way you would in your menu (name, material, lore, etc)
 
 ## Command
 | Command | Permission | Description |
@@ -42,8 +45,7 @@ advanced_stone:
 * `give: <material>, <amount>`
 
 ### Description
-This action will give the player the `<item>` (specified in the `config.yml`) or
-  the [`<material>`](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) with the `<amount>`
+This action gives the player the `<item>` (specified in the `config.yml`), or the [`<material>`](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) with the `<amount>`. If the name is not in the `config.yml`, the addon treats it as a material name.
 
 ### Example
 ```yaml
@@ -89,9 +91,9 @@ item:
 ```
 
 ### Description
-* This requirement will check if the player has the `<item>` (specified in the `config.yml`) in his inventory
+* This requirement checks if the player has the `<item>` (specified in the `config.yml`) in their inventory
 * You can set the `amount` value to specify the amount of `<item>` the requirement should check
-* You can set the `take` value (`true` or `false`) to allow/disallow the plugin to take the items of the player alter checking successfully
+* You can set the `take` value (`true` or `false`) to allow or disallow the plugin to take the items from the player after a successful check. It defaults to `true`, so the plain `item: <item>` form takes the items.
 
 ### Example
 ```yaml

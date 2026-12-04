@@ -6,6 +6,8 @@ source: "https://github.com/BetterGUI-MC/BungeeLink/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/BungeeLink/"
 ---
 
+This addon adds two actions that talk to the proxy: `server` moves the player to another server, and `alert` sends a message to every server in the network.
+
 :::warning
 Depend: [BungeeCord](https://www.spigotmc.org/wiki/bungeecord/), [Velocity](https://papermc.io/software/velocity) or their forks
 
@@ -20,7 +22,7 @@ For [Velocity](https://papermc.io/software/velocity) and its fork, make sure to 
 * `server: <server-name>`
 
 #### Description
-This action will send the player to the server `<server-name>`
+This action sends the player to the server `<server-name>`.
 
 #### Example
 ```yaml
@@ -39,7 +41,7 @@ send-to-pvp:
 * `alert: <message>`
 
 #### Description
-This action will send `<message>` to all servers in the network
+This action sends `<message>` to all servers in the network. Use it to announce something to every player, not only the ones on this server.
 
 #### Example
 ```yaml

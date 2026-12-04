@@ -3,7 +3,7 @@ title: Modal Form
 description: "Create a modal form with a title, content and two buttons."
 ---
 
-This is a simple form with 2 buttons.
+A modal form asks the player a yes-or-no question. It shows a title, some content and two buttons, and each button has its own actions. Use it for confirmations and short choices.
 
 ## Format
 
@@ -109,6 +109,8 @@ button2:
 
 ### Menu Settings
 
+* `title`: the title of the form.
+* `content`: the text shown above the buttons. You can also write it as a list of lines.
 * `open-action`: the [Action](/action) when the menu is opened.
 * `close-action`: the [Action](/action) when the menu is closed.
 * `invalid-action`: the [Action](/action) when the player does something invalid.
@@ -118,6 +120,7 @@ button2:
 
 ### Button
 
+* `text`: the text of the button.
 * `action`: the [Action](/action) when the button is clicked.
 * `click-requirement`: the [Requirement](/requirement) to check when the button is clicked. If it is not met, the `action` will not be executed.
 

@@ -3,11 +3,15 @@ title: Console Executor
 description: "Execute a command as the server console instead of the player."
 ---
 
-This action will execute the command as the console (terminal)
+This action runs a command as the server console instead of the player. Use it when the command must not depend on the player's permissions, such as giving an item or running an admin command. Placeholders such as `{player}` still point to the player who triggered the action.
 
 ## Format
 
 * `console: <command>`
+
+## Note
+
+* The command is sent exactly as written, so leave out the leading `/`.
 
 ## Example
 

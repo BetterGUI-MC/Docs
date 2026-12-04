@@ -3,7 +3,7 @@ title: Template Mask
 description: "Reuse repeated mask settings through named templates and their variables."
 ---
 
-While you are creating menus with masks, you may find yourself repeating the same mask settings over and over again. This is where the template mask comes in handy. It allows you to create a template mask and use it in other masks.
+When you build menus with masks, you often repeat the same mask settings. The template mask solves that: you write the shared settings once, keep them in the template folder and apply them wherever you need them. You can also pass variables, so one template can serve several buttons.
 
 ## Format
 
@@ -20,13 +20,16 @@ mask-name:
 
 ## Template Folder
 
-The template folder (located at `plugins/BetterGUI/addon/MaskedGUI/template`) is a folder containing `yml` files defining common masks to use in all menus. That means you can create a template mask by simply creating a `yml` file in the template folder, add the common mask settings, and use it in other masks.
+The template folder (located at `plugins/BetterGUI/addon/MaskedGUI/template`) holds `yml` files with common masks that you can use in any menu. To add a template mask, create a `yml` file in the template folder, put the shared mask settings in it under a name, and refer to that name from the `template` option.
 
 ## Note
 
-* `variable`: The variable is a way to pass values to the template mask. Check out [Use `variable` option](/button/template#use-variable-option) for more information.
+* `template`: the name of the entry in the template folder to use.
+* `variable`: a way to pass values to the template mask. Check out [Use `variable` option](/button/template#use-variable-option) for more information.
 
 ## Example
+
+The template file defines the buttons once, under the name `test-pattern`. Each use of the template supplies its own `pattern`, so the animation only has to change the pattern.
 
 ```yaml
 # Template File

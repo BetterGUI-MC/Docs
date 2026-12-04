@@ -3,12 +3,29 @@ title: Mask
 description: "Control how buttons are displayed with reusable mask layouts."
 ---
 
-This is a new component in which you can specify the logic on how the [Buttons](/button) are displayed. This creates new possibilities to make more creative menus from your crazy ideas.
+A mask decides how [buttons](/button) are displayed in a masked menu. Instead of placing every button yourself, you give a mask a layout and a list of child buttons, and the mask decides where each button goes and when it is shown. Animations, pagination, progress bars and conditional layouts are all built with masks.
 
-You can use this to make a simple menu
+A mask is a section in the menu file. Most masks name their type with `mask` and list their content under `child`, as the pages below show.
+
+You can use masks to make a simple menu:
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/sJhsBfklfOE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-... or a more complex menu
+... or a more complex menu:
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/g6r73BCpMU4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+## Mask types
+
+- [Simple Mask](./simple): the default mask type; places its buttons in the slots you set.
+- [Multi-Slot Mask](./multi-slot): repeats its child buttons over every slot of the mask.
+- [Pattern Mask](./pattern): draws buttons on a grid described by strings.
+- [Progress Mask](./progress): fills its slots according to a `current` value out of `max`.
+- [Hybrid Mask](./hybrid): groups several masks into one mask.
+- [Animated Mask](./animated) and [One-Time Animated Mask](./one-time-animated): play a list of masks as animation frames.
+- [Predicate Mask](./predicate): shows one mask when a requirement is met, and a fallback mask when it is not.
+- [List Mask](./list): shows the first child mask that can be displayed.
+- [Button Paginated Mask](./button-paginated), [Sequence Paginated Mask](./sequence-paginated), [Mask Paginated Mask](./mask-paginated) and [Filtered Button Paginated Mask](./filtered-button-paginated): split content across pages.
+- [Template Mask](./template): reuses shared mask settings from the template folder.
+- [Switch Mask](./switch): switches between child masks through a signal.
+- [Player List Mask](./player-list), [Value List Mask](./value-list) and [Key-Value List Mask](./key-value-list): build one paginated button per player or per value.

@@ -7,10 +7,13 @@ download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/EvalExtra/"
 ---
 
 ## Description
-* This is an addon to apply math expressions in some settings of the menu
-* With this, you can write advanced math in menu. Especially, this addon is useful to write advanced conditions in [Condition Requirement](/requirement/condition)
+
+This addon evaluates math expressions inside the settings of your menus. Any text that forms a valid expression is calculated before it is used, so you can write advanced numbers, and especially advanced conditions in [Condition Requirement](/requirement/condition).
+
+If a text is not a valid expression, the addon leaves it unchanged.
 
 ## Example
+
 ```yaml
 stone:
   id: stone
@@ -35,8 +38,9 @@ test-view-requirement:
       condition: "{level} > 5" # This will check if the player's level is higher than 5
 ```
 
-## Operator
-* The basic is the use of math operators in the expressions (`+`, `-`, `*`, `/`, etc)
+## Operators
+
+* The basics are the math operators in the expressions (`+`, `-`, `*`, `/`, etc)
 * Examples:
 ```yaml
 amount: "5 + 7" # The amount will be 11
@@ -51,8 +55,9 @@ condition: "{level} > 5" # This will check if the player's level is higher than 
 ```
 * [Supported Operators](https://github.com/ezylang/EvalEx/tree/2.x#supported-operators)
 
-## Function
-* Functions are the process of "input to output", take the input and returns the corresponding output.
+## Functions
+
+* A function takes an input and returns the corresponding output.
 * [Functions](https://github.com/ezylang/EvalEx/tree/2.x#supported-functions)
 * Example:
 ```yaml
@@ -60,23 +65,24 @@ amount: "FLOOR(SQRT(18))" # The amount will be the floor value of the square roo
 ```
 
 ### String Functions
-* This addon also accepts comparing strings with String Functions
-* It includes:
-  * `STRCT("this", "is")` check if `is` is in `this` (`this` contains `is`)
-  * `STREDW("String", "ing")` check if `String` ends with `ing`
-  * `STREQ("str1", "str1")` check if `str1` equals `str1`
-  * `STREQIC("str1", "str1")` check if `str1` equals `str1` (case-insensitive)
-  * `STRLEN("Hello World")` get the length of `Hello World`
-  * `STRMP("String", "String-?")` check if `String` matches the RegExr pattern `String-?`
-  * `STRSTW("String", "Str")` check if `String` starts with `Str`
+
+* This addon also accepts string comparisons through String Functions:
+  * `STRCT("this", "is")` checks if `this` contains `is`
+  * `STREDW("String", "ing")` checks if `String` ends with `ing`
+  * `STREQ("str1", "str1")` checks if `str1` equals `str1`
+  * `STREQIC("str1", "str1")` checks if `str1` equals `str1` (case-insensitive)
+  * `STRLEN("Hello World")` gets the length of `Hello World`
+  * `STRMP("String", "String-?")` checks if `String` matches the regex pattern `String-?`
+  * `STRSTW("String", "Str")` checks if `String` starts with `Str`
 
 ## Skip the Evaluation
-* If you want to skip your string from evaluation for some reason, put `[skip-eval]` before your string
+
+* If you want to skip a string from evaluation for some reason, put `[skip-eval]` before it
   * Example: If you want to skip `1 + 1`, put `[skip-eval]` like this `[skip-eval] 1 + 1`
 
 ## Variable
 
-You can evaluate an expression as a variable by using the variable `{eval_<expression>}`
+You can also evaluate an expression as a variable by using `{eval_<expression>}`.
 
 For example:
 * `{eval_1 + 2}`

@@ -3,7 +3,7 @@ title: Condition Requirement
 description: "Check a condition or expression, such as a PlaceholderAPI math placeholder."
 ---
 
-The requirement to check on conditions & expressions (Mainly [Math extension](https://github.com/PlaceholderAPI/PlaceholderAPI/wiki/Placeholders#math))
+This requirement checks a condition or expression. It is mainly used with [Math extension](https://github.com/PlaceholderAPI/PlaceholderAPI/wiki/Placeholders#math) placeholders, which turn other placeholders into a true or false result.
 
 :::tip
 If you want more advanced expressions, check out [Eval Extra](/addon/eval-extra)
@@ -17,7 +17,8 @@ condition: <condition>
 
 ## Note
 
-* This requirement will check if `<condition>` is `true`, `yes`, `on` or `0`
+* The requirement passes when `<condition>` is `true`, `yes`, `on` or any number other than `0`. Every other value counts as `false`.
+* You can also give a list of conditions. In that case, every condition in the list must pass.
 
 ## Example
 

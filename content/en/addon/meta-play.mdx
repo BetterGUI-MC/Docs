@@ -8,18 +8,20 @@ download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/MetaPlay/"
 
 ## Description
 
-This addon adds a new variable to get and set metadata of players. This can be used to store data for the player.
+This addon adds a new variable and a new action to get and set the metadata of a player. Use it to store small pieces of data per player, such as a counter that a button increases on every click.
 
 ## Variable
 
-* `{meta_<key>}` gets the value from the metadata of the player at the key `<key>`
-* `{meta_number_<key>}` gets the value from the metadata of the player at the key `<key>` and converts it to a number
+* `{meta_<key>}` gets the value from the metadata of the player at the key `<key>` (empty if the key is not set)
+* `{meta_number_<key>}` gets the value from the metadata of the player at the key `<key>` and converts it to a number (defaults to `0` when the key is not set)
 
 ## Action
 
-* `mete(<key>): <value>` sets the value of the metadata of the player at the key `<key>` to `<value>`
+* `meta(<key>): <value>` sets the value of the metadata of the player at the key `<key>` to `<value>`
 * `meta(<key>, number): <value>` sets the value of the metadata of the player at the key `<key>` to `<value>` as a number
-* `meta(<key>)` removes the value of the metadata of the player at the key `<key>`
+* `meta(<key>)` clears the value of the metadata of the player at the key `<key>`
+
+The action is registered as `meta` and as `set-meta`.
 
 Note: In `<value>` you can use the variable `{value}` to get the previous value of the metadata.
 

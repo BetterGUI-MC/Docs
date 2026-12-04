@@ -6,11 +6,14 @@ source: "https://github.com/BetterGUI-MC/BundleScroll/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/BundleScroll/"
 ---
 
+This addon adds the `scroll` button type (alias `bundle`): a bundle item the player can scroll through, with an action for each direction. Use it for anything that should move back and forth, such as a page counter or a value the player adjusts.
+
 :::warning
-Depend: [PacketEvents](https://modrinth.com/plugin/packetevents)
+On servers whose Paper build provides `PlayerBundleItemSelectEvent`, the addon uses that event and no extra plugin is needed. Otherwise it depends on [PacketEvents](https://modrinth.com/plugin/packetevents).
 :::
 
 ## Format
+
 ```yaml
 button-name:
   type: scroll
@@ -28,15 +31,18 @@ button-name:
 ```
 
 ## Description
-This button type allows you to trigger actions when scrolling the bundle.
+
+The button shows a bundle filled with placeholder items, so the player can select an entry by scrolling. Every scroll step triggers `next-action` or `previous-action`.
 
 :::tip
 Thanks to the work of [InvUI](https://github.com/NichtStudioCode/InvUI). It's the inspiration for this button type.
 :::
 
 ## Note
+
 * `next-action`: the [Action](/action) triggered when the player scrolls down the bundle.
 * `previous-action`: the [Action](/action) triggered when the player scrolls up the bundle.
+* Both actions are optional. If you leave one out, only the other direction does something.
 
 ## Example
 ```yaml

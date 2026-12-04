@@ -3,7 +3,7 @@ title: Multi-Slot Mask
 description: "Place child buttons one after another across every slot of the mask."
 ---
 
-It's the same as the [Simple Mask](./simple) but there is a special feature when you add multiple [Buttons](/button).
+The multi-slot mask is the [simple mask](./simple) with one difference: when you add more than one child button, the mask places the buttons in its slots in order and starts again from the first button when there are more slots than buttons.
 
 ## Format
 
@@ -31,7 +31,11 @@ demo-slot:
       name: "&a&lEmerald"
 ```
 
+With one child button, every slot of the grid shows that same button.
+
 ![MultiSlot 1](multi-slot/multislot-1.png)
+
+With two child buttons, the buttons alternate across the grid.
 
 ```yaml
 demo-slot:
@@ -47,6 +51,8 @@ demo-slot:
 ```
 
 ![MultiSlot 2](multi-slot/multislot-2.png)
+
+With three child buttons, the order repeats every three slots.
 
 ```yaml
 demo-slot:
@@ -66,4 +72,4 @@ demo-slot:
 
 ![MultiSlot 3](multi-slot/multislot-3.png)
 
-You may now understand what is the special feature of this mask. This mask will loop through the [`child` buttons](/button) and display them for each slot in the `slot` section.
+That is the special feature of this mask: it loops through the [`child` buttons](/button) and displays them for each slot in the `slot` section.

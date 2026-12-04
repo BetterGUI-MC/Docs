@@ -3,6 +3,12 @@ title: Command & Permission
 description: "Commands and permissions provided by BetterGUI."
 ---
 
+BetterGUI registers a few commands. Each command has its own permission, and every menu you create gets a permission as well.
+
+In the table below, `<...>` marks a required value and `[...]` marks an optional one.
+
+## Commands
+
 | Command | Permission | Description |
 | --- | --- | :---: |
 | `bettergui` | bettergui.help | Show available commands and menu commands |
@@ -15,3 +21,18 @@ description: "Commands and permissions provided by BetterGUI."
 | `gettemplatebuttons` | bettergui.templatebuttons | Get the registered template buttons |
 | | bettergui.\<filename\>.yml | The permission that is required to open the menu |
 | | bettergui.openmenu.bypass | Allow the player to open all menus |
+
+## Notes
+
+* `reloadmenu` and `reloadplugin` are the same command. Both reload the config files, the templates and the menus. `reloadplugin` also asks addons to reload their own settings, so use it after you change an addon.
+* `openmenu` accepts the menu file name, for example `/openmenu example.yml`. Leave out `[player]` to open the menu for yourself.
+* Several commands have shortcuts: `om` for `openmenu`, `rlmenu` for `reloadmenu`, `menuaddons` for `addons`, `variables` for `getvariables`, and `templates` for `gettemplatebuttons`.
+* `getvariables` without an argument lists the global variables and the variables of every menu. Add a menu file name to list the variables of that one menu.
+
+## Menu permissions
+
+The last two rows of the table are permissions only. They do not belong to a command.
+
+* When a menu does not set `permission`, the plugin uses `bettergui.<menu-name>`. The menu name is the file name by default, so `shop.yml` needs `bettergui.shop.yml`.
+* The `permission` option in `menu-settings` replaces that default. It accepts a single permission or a list, and the player needs any one of them.
+* `bettergui.openmenu.bypass` lets a player open a menu without its permission. It also skips the menu's [requirements](/requirement).

@@ -3,9 +3,7 @@ title: List Mask
 description: "Loop through a list of masks and display the first one that can be shown."
 ---
 
-This is a conditional mask that loops through a list of masks and display a mask if it can be shown.
-
-It can be used with [Predicate Mask](./predicate) to make more complex checks.
+The list mask checks its child masks in order and shows the first one that can be displayed. A child cannot be displayed when it has nothing to show, which happens when a [Predicate Mask](./predicate) requirement fails or when a child mask has nothing to draw. That makes the list mask a simple way to pick a layout from the most specific case to the most general one.
 
 ## Format
 
@@ -21,6 +19,8 @@ mask-name:
 ```
 
 ## Example
+
+In this example, the level 10 and level 5 cases are checked first, and the last pattern is used when neither requirement is met.
 
 ```yaml
 demo-slot:

@@ -3,13 +3,20 @@ title: Button
 description: "Button types for displaying items and handling clicks."
 ---
 
+A button is a single entry in a menu. It defines the item shown in a slot and what happens when a player clicks that slot.
+
 * A button is what is shown in the menu.
-* When the player clicks a button, some actions are executed.
-* A button can also be updated.
-* There are many built-in types of button (Check the sidebar). A developer can make his own button and register to the plugin.
-* You can specify the type of button by setting the `type` option.
+* When a player clicks a button, its actions are executed.
+* A button can also be updated, so what it shows can change over time.
+* There are many built-in button types (see the sidebar). A developer can also create a custom button and register it to the plugin.
+* You choose the button type by setting the `type` option.
+
+If you leave out `type`, the button uses the default [Simple Button](/button/simple) type.
 
 ## Example
+
+The menu below has two buttons: a simple button that sends a message when clicked, and an animated button that cycles through three frames.
+
 ```yaml
 simple-button: #
   slot: 1

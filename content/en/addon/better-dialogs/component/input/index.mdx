@@ -3,15 +3,13 @@ title: Input
 description: "Add inputs to a dialog and read the values players submit through dialog variables."
 ---
 
-This is a component for inputs from the player. It allows the player to interact with the dialog and provide user input so that the dialog can send the information to the server.
-
-The next sections will provide more information about each type of input component.
+An input component collects a value from the player, so the dialog can send that value back to the server in an action. Each input type has its own page in the next sections.
 
 ## Get Input Value
 
-For each input, you can retrieve the value using the `{dialog_<name>}` variable, where `<name>` is the name of the input component.
+For each input, you can retrieve the value with the `{dialog_<name>}` variable, where `<name>` is the name of the input component. The name is the key of the component, lowercased, with any character other than a letter, a digit or `_` replaced by `_`.
 
-For example, if you have an dialog with an input component like this:
+For example, if you have a dialog with an input component like this:
 
 ```yaml
 menu-settings:
@@ -28,4 +26,4 @@ hello:
   command: "tell: &b&lHello, &f&l{dialog_name}"
 ```
 
-You can retrieve the value of the `name` component using the `{dialog_name}` variable, as shown in the `hello` action.
+You can retrieve the value of the `name` component with the `{dialog_name}` variable, as shown in the `hello` action.

@@ -8,7 +8,7 @@ download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/TradeMart/"
 
 ## Description
 
-This is an addon to add Villager-like GUI for item trading.
+This addon adds the `trade` menu type, which opens a Villager-like GUI where the player trades items with the menu instead of another player. Each trade takes one or two input items and gives the result item.
 
 ## Format
 
@@ -105,6 +105,8 @@ trade-name:
 * `item2`: The second item to trade. OPTIONAL
 * `result`: The result item. REQUIRED
 * `max-uses`: The maximum uses of a trade. OPTIONAL
+
+The first item can also be written as `item`, `button` or `button1`, the second item as `button2`, and the result as `item3` or `button3`. If you leave out `max-uses`, the trade can be used once.
 
 ## Example
 

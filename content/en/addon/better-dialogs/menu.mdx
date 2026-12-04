@@ -3,6 +3,8 @@ title: Menu
 description: "Configure a dialog's menu settings, including menu type, actions and requirements."
 ---
 
+A dialog menu has two parts: the `menu-settings` section, which controls how the dialog looks and behaves, and one entry per component, which makes up the body and the buttons of the dialog. The example at the bottom of this page shows both parts together.
+
 ## Format
 
 ```yaml
@@ -13,8 +15,8 @@ menu-settings:
   # The title of the dialog
   title: "Dialog Title"
 
-  # Whether the menu will be closed when the player clicks a button
-  can-close-with-action: true
+  # Whether the player can close the dialog with the Escape key
+  can-close-with-escape: true
 
   # The action to perform after the player clicks a button
   after-action: CLOSE
@@ -57,7 +59,7 @@ Available values:
 - `confirmation-dialog`: A confirmation dialog with 2 buttons
 - `action-dialog`: A dialog with multiple buttons
 - `notice-dialog`: A notice dialog with a single button
-- `server-links-dialog`: A dialog used to display server link
+- `server-links-dialog`: A dialog used to display server links
 
 ```yaml
 menu-settings:
@@ -69,18 +71,18 @@ menu-settings:
   menu-type: confirmation-dialog
 ```
 
-### `can-close-with-action`
+### `can-close-with-escape`
 
-Whether the menu will be closed when the player clicks a button
+Whether the player can close the dialog with the Escape key
 
 Available values:
-- `true`: The menu will be closed when the player clicks a button
-- `false`: The menu will not be closed when the player clicks a button
+- `true`: The player can close the dialog with the Escape key (default)
+- `false`: The player cannot close the dialog with the Escape key
 
 ```yaml
 menu-settings:
   menu-type: confirmation-dialog
-  can-close-with-action: true
+  can-close-with-escape: true
 ```
 
 ### `after-action`
@@ -88,7 +90,7 @@ menu-settings:
 The action to perform after the player clicks a button
 
 Available values:
-- `CLOSE`: Close the menu
+- `CLOSE`: Close the dialog (default)
 - `NONE`: Do nothing
 - `WAIT_FOR_RESPONSE`: Wait for the server's response
 
@@ -106,7 +108,7 @@ menu-settings:
 
 ### `columns`
 
-The number of columns in the dialog
+The number of columns in the dialog. Defaults to `2`.
 
 Only works when the `menu-type` is `action-dialog` or `server-links-dialog`
 
@@ -118,7 +120,7 @@ menu-settings:
 
 ### `button-width`
 
-The width of the buttons in the dialog
+The width of the buttons in the dialog. Defaults to `150`.
 
 Only works when the `menu-type` is `server-links-dialog`
 
@@ -202,5 +204,5 @@ no:
 ![example](menu/example.png)
 
 > [!NOTE]
-> The lines below `menu-settings` are called `Component`. Those are the pieces of the body of the dialog.
+> The entries below `menu-settings` are the components of the dialog: the pieces that make up the body and the buttons.
 > Continue to the next section for more information about the dialog components.

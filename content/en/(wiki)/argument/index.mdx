@@ -3,10 +3,12 @@ title: Argument Processor
 description: "Process command arguments and turn them into usable menu values."
 ---
 
-* Argument Processor is a special unit that handles the arguments of a menu, mainly from [Open Menu Command](/basic/command) and [Open Menu Action](/action/menu-open)
-* The arguments are splitted and handled by multiple processors in the configured order.
-* The processors are specified in the `argument-processor` section of the `menu-settings`.
-* There are many built-in types of processors (Check the sidebar). A developer can also create his own processor and register to this plugin.
+An argument processor turns the arguments of a menu command into values you can use inside the menu. When a player runs a command from [Open Menu Command](/basic/command) or an action from [Open Menu Action](/action/menu-open), everything after the menu command is split into arguments and passed to the processors.
+
+* The processors are configured in the `argument-processor` section of `menu-settings`.
+* They run in the configured order. Each processor consumes the arguments it needs and passes the rest to the next processor.
+* If a processor does not find enough arguments or the value is invalid, it runs its configured action and stops the chain.
+* There are many built-in types of processors (see the sidebar). A developer can also create a custom processor and register it with the plugin.
 
 ## Example
 ```yaml
@@ -34,7 +36,10 @@ button:
   - "{arg_hello}, {arg_message}"
 ```
 
+In this example, `hello` takes the first two arguments and `message` takes everything that is left. Both values are then shown in the button's lore.
+
 ## Variable
-* Each processor provide its own variable to be used in the menu.
-* The format: `{arg_<processor_name>}`
-* For example: `{arg_hello}`, `{arg_message}`
+* Each processor provides its own variable to use in the menu.
+* The format is `{arg_<processor_name>}`.
+* For example: `{arg_hello}`, `{arg_message}`.
+* Processors that read a single argument (`player`, `number`, `decimal`, `entity`, `material`) also accept the `raw` query, which returns the argument exactly as the player typed it: `{arg_<processor_name>_raw}`.

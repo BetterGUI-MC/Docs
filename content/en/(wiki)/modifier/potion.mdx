@@ -3,7 +3,7 @@ title: Potion Effect
 description: "Add potion effects with optional duration and amplifier."
 ---
 
-This modifier will add the potion effects to the item.
+The `potion` modifier adds potion effects to the item. `potion` and `effect` are aliases, and `potion-effect` also works. The effects are stored on the item, so a potion item shows them in its tooltip like a real potion. The modifier only affects items that support custom effects, such as `potion`.
 
 ## Format
 
@@ -25,7 +25,8 @@ effect:
 ## Note
 
 * [List of Potion Effects](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html).
-* You can set the `[duration]` and `[amplifier]` of the `<potion>` effect. These are optional.
+* Each entry is the effect name, optionally followed by a duration and an amplifier, for example `WEAKNESS, 30, 1`. You can separate the values with commas or spaces.
+* The duration is in seconds and defaults to `120`. The amplifier defaults to `0` (level I).
 
 ## Example
 
@@ -39,3 +40,5 @@ potion:
     - "SPEED"
     - "WEAKNESS, 30, 1"
 ```
+
+In this example, the outer `potion` key is the button name, and the inner `potion` key is the modifier that adds the effects.

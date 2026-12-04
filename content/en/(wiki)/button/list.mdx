@@ -3,7 +3,9 @@ title: List Button
 description: "Display the first child button whose requirements are met."
 ---
 
-This is a conditional button which loops through the child buttons and check if a button can be displayed.
+This is a conditional button that loops through its child buttons and displays the first one that can be shown.
+
+Use it when a slot should show one of several buttons depending on the player. Unlike the [Predicate Button](./predicate), which chooses between a button and a fallback, this button can choose from any number of child buttons.
 
 ## Format
 
@@ -23,10 +25,12 @@ button-name:
 
 ## Note
 
-* `child`: the list of [Button](/button). This button will loop through and display a button if it can be shown.
-* `keep-current-index`: whether to only check when the player opens the menu.
+* `child`: the list of [Button](/button) entries to check, in order. The button loops through them and displays one if it can be shown.
+* `keep-current-index`: whether to only check the child buttons when the player opens the menu.
 
 ## Example
+
+In this example, the button shows different items depending on the player's level. The last child button has no `view-requirement`, so it is always shown when the earlier ones are not.
 
 ```yaml
 list-icon:

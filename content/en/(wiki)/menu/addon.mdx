@@ -3,9 +3,11 @@ title: Addon Downloader
 description: "Browse, read and download addons from an in-game menu."
 ---
 
-* This is a special menu that displays the available addons of BetterGUI.
-* You can view the addons and read their wiki
-* You can also download addons and they'll be installed automatically (Requires restarting the server after downloading to enable the addons)
+The Addon Downloader is a built-in menu that lists the available BetterGUI addons, so you do not have to download and copy jar files by hand. The plugin ships this menu as `addondownloader.yml` in the `menu` folder.
+
+* The menu displays the available addons of BetterGUI, one button per addon.
+* You can view the addons and read their wiki.
+* You can also download addons, and they are installed automatically. Restarting the server after a download enables the addon.
 
 ## Format
 
@@ -42,3 +44,13 @@ button:
     - "&bRight click &fto get the source code"
     - "&bMiddle click &fto see the wiki"
 ```
+
+## Notes
+
+* Unlike other menu types, you do not write a button for every slot. The `button` section describes one item, and the plugin shows it once for each available addon.
+* The `button` section is an item, so you can use the usual item settings such as `material`, `name` and `lore`, plus the [item modifiers](/modifier) an addon provides.
+* The item accepts these placeholders: `{name}`, `{status}`, `{version}`, `{description}` and `{author}`. They are filled with the data of the addon that the button belongs to.
+* `{status}` shows whether the addon is available, outdated or up-to-date with the installed version.
+* Left click downloads the addon, right click prints the link to its source code, and middle click prints the link to its wiki. The links are sent in chat, not opened in a browser.
+
+Next, see [Add an addon](/basic/addon) for the manual way to install an addon, and [Addon](/addon) for the list of official addons.

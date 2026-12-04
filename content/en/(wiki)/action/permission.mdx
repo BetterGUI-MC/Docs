@@ -3,12 +3,14 @@ title: Permission Executor
 description: "Run a command with permissions granted to the player only for that command."
 ---
 
-This action will give the permissions to the player, execute the command and then retrieve the permissions
+This action gives the listed permissions to the player, runs the command and then removes those permissions again. Use it when a command needs a permission the player does not normally have, without granting that permission permanently.
 
 ## Format
 
 * `permission(<permission>): <command>`
 * `permission(<permission_1>, <permission_2>, <permission_3>): <command>`
+
+Separate multiple permissions with commas.
 
 ## Example
 

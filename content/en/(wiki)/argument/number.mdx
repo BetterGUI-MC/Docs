@@ -3,7 +3,7 @@ title: Number Argument
 description: "Handle numeric arguments passed to menu commands."
 ---
 
-This is a processor to handle the numeric argument
+The `number` processor reads one command argument as a whole number, such as `5`. `number`, `int`, `integer`, and `long` are aliases. It consumes a single argument and exposes it as the variable `{arg_<name>}`.
 
 ## Format
 
@@ -29,9 +29,9 @@ menu-settings:
 
 ## Note
 
-* `suggest`: the list of suggestions when the player uses tab-completion
-* `action`: the [Action](/action) to be called when the argument length is not enough
-* `invalid-action`: the [Action](/action) to be called when the argument is invalid
+* `suggest`: the list of suggestions when the player uses tab-completion. The default suggestions are `0` to `9`.
+* `action`: the [Action](/action) to run when the argument is missing
+* `invalid-action`: the [Action](/action) to run when the argument is not a valid whole number
 
 ## Example
 

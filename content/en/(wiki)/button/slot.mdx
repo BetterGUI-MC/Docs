@@ -3,19 +3,19 @@ title: Slot
 description: "Place a button at a specific slot in the menu."
 ---
 
-:::info
-If you want to use [variables](/misc/variable) in the slot or [add Math to the slot](/addon/eval-extra), check out [MaskedGUI](/addon/masked-gui) and its [Dynamic Slot](/addon/masked-gui/dynamic-slot)
-:::
+A slot is the coordinate that decides where an item is placed in the menu. Before you configure a [Button](/button), you need to know how to point to its slot.
 
-Before talking about [Button](/button), let's talk about Slot first.
-
-Slot is a coordinate which is used to determine where the item will be placed in the menu. In **BetterGUI**, there are 2 ways to specify a slot:
+In **BetterGUI**, there are 2 ways to specify a slot:
 - `position-x` and `position-y`
 - `slot`
 
+:::info
+If you want to use [variables](/misc/variable) in the slot or [add Math to the slot](/addon/eval-extra), check out [MaskedGUI](/addon/masked-gui) and its [Dynamic Slot](/addon/masked-gui/dynamic-slot).
+:::
+
 ## `position-x` and `position-y`
 
-If you are comfortable with the grid layout, you can set the slot by specifying the X and Y coordinates.
+If you are comfortable with the grid layout, you can set the slot by specifying the X and Y coordinates. Both values start at `1`, so `position-x: 1` and `position-y: 1` is the top-left slot.
 
 Here are all coordinates in a 9x6 grid:
 
@@ -56,7 +56,7 @@ If you want to specify a range of slots, you can use the range format (`<first>-
 slot: 0-8
 ```
 
-If you want to go crazy and specify both a range and a list of slots, you can do that too.
+If you want to specify both a range and a list of slots, you can do that too.
 
 ```yaml
 slot: 0-8, 9, 17, 18-26

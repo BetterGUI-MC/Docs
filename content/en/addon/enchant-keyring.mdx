@@ -6,7 +6,7 @@ source: "https://github.com/BetterGUI-MC/EnchantKeyring/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/EnchantKeyring/"
 ---
 
-This addon adds an [Item Modifier](/modifier) similar to [Enchantment](/modifier/enchantment) but it uses Minecraft's keys instead of Bukkit's ones. It is useful for those who use custom enchantment plugins and want to add these enchantments to the menu.
+This addon adds an [Item Modifier](/modifier) similar to [Enchantment](/modifier/enchantment), but it uses Minecraft's keys instead of Bukkit's enchantment names. It is useful when you use a custom enchantment plugin and want to add those enchantments to the menu.
 
 ## Format
 
@@ -19,8 +19,9 @@ enchant-key:
 
 ## Note
 
-* The `<enchantment>` use Minecraft's key in the format of `<name>:<key>` (Similar to the enchantment key you use in the `/enchant` command in Vanilla).
-* You can set the `[level]` of the `<enchantment>`. It's optional.
+* The `<enchantment>` uses Minecraft's key in the format `<namespace>:<key>`, the same key the vanilla `/enchant` command uses.
+* You can set the `[level]` of the `<enchantment>`. It's optional and defaults to `1`.
+* `enchant-key` also works under the aliases `enchantment-key`, `custom-enchantment` and `custom-enchant`.
 
 ## Example
 

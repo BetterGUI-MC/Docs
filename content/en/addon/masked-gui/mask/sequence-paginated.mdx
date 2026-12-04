@@ -3,7 +3,7 @@ title: Sequence Paginated Mask
 description: "Paginate buttons as pages that shift left or right."
 ---
 
-This is the same as the [Button Paginated Mask](./button-paginated). The only difference is that this mask assumes each button as a page, so it will "shift" the buttons to the left or right depending on the page.
+This mask works like the [Button Paginated Mask](./button-paginated), with one difference: every button counts as a page. The first page starts at the first button, the second page at the second button, and so on, so the buttons shift by one slot per page instead of jumping by a whole page. Use it when you want a sliding window over a row of buttons.
 
 ## Format
 
@@ -23,8 +23,8 @@ mask-name:
 
 ## Note
 
-* `cycle`: Whether the buttons should cycle when you reach the end of the page. If this is set to `true`, then when you reach the end of the page, it will go back to the first page. If this is set to `false`, then when you reach the end of the page, it will stop at the last page.
-* `signal`: The signal name used by actions to change the page.
+* `cycle`: whether the pages wrap around. If this is set to `true`, going past the last page returns to the first one. If it is `false`, the page stops at the end. It defaults to `false`.
+* `signal`: the signal name used by actions to change the page. If you do not set it, the name of the mask is used.
 
 ## Action
 
@@ -33,6 +33,8 @@ mask-name:
 * `set-page(<signal>): <page>`: Changes the page to `<page>`.
 
 ## Example
+
+Here a row of 7 slots slides over 11 buttons.
 
 ```yaml
 # The paginated mask

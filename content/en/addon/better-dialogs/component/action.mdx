@@ -3,7 +3,7 @@ title: Action
 description: "Add dialog buttons that copy text, open URLs, suggest commands or run actions."
 ---
 
-This is a button component, one that can be used to perform an action when clicked.
+An action component is a button in a dialog. Use one component for each button you want to show, and set `type` to decide what happens when the player clicks it. The label and the tooltip come from the component itself, so every button type accepts them.
 
 ## Common Format
 
@@ -25,7 +25,7 @@ action-name:
 
 ### Copy To Clipboard
 
-This button copies the specified text to the clipboard.
+This button copies the specified text to the player's clipboard.
 
 #### Format
 
@@ -50,7 +50,7 @@ copy-command:
 
 ### Open URL
 
-This button will prompt the player to open a URL.
+This button asks the player to open a URL.
 
 #### Format
 
@@ -75,7 +75,7 @@ open-url:
 
 ### Suggest Command
 
-This button will suggest a command to the player.
+This button suggests a command to the player, who can then run it.
 
 #### Format
 
@@ -100,7 +100,7 @@ suggest-command:
 
 ### Run Command
 
-This button will control the player to execute a command.
+This button makes the player run a command.
 
 #### Format
 
@@ -125,7 +125,7 @@ run-command:
 
 ### Custom Action
 
-This button will execute custom actions on the server.
+This button runs BetterGUI actions on the server.
 
 #### Format
 
@@ -149,6 +149,8 @@ action-name:
 Check [Action](/action) for more information about the available actions in `command`.
 
 Check [Requirement](/requirement) for more information about the available requirements in `click-requirement`.
+
+Which button an action component becomes depends on the menu type. In a `confirmation-dialog`, the first action component becomes the first button and the second one becomes the second button, or you can choose explicitly with `assign: yes` or `assign: no`. In an `action-dialog`, `assign: exit` turns the component into the exit button.
 
 ### Example
 

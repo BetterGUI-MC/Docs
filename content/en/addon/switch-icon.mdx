@@ -6,7 +6,10 @@ source: "https://github.com/BetterGUI-MC/SwitchIcon/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/SwitchIcon/"
 ---
 
+This addon adds the `switch` button type, which changes its own icon on every click. It is useful for toggles, frames and small animations inside a menu.
+
 ## Format
+
 ```yaml
 button-name:
   type: switch
@@ -21,7 +24,8 @@ button-name:
 ```
 
 ## Description
-This is a button that changes everytime the user clicks
+
+Each click shows the next icon in `child`, and after the last icon the cycle starts again from the first one. Every entry in `child` is a normal button, so any button setting works there.
 
 ## Example
 ```yaml

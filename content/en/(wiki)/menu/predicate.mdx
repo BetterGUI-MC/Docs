@@ -3,7 +3,9 @@ title: Predicate Menu
 description: "Open the first menu whose requirements are met, acting as a menu switch."
 ---
 
-This is an arbitrary menu that serves as a switch that you can add some [Menus](/menu) and some [Requirements](/requirement) for each [Menu](/menu) to check before opening one of them.
+A predicate menu does not show an inventory of its own. It acts as a switch: it holds a list of menus, checks the [Requirements](/requirement) of each one in order, and opens the first menu whose requirements are met.
+
+Use it when one command should lead to different menus depending on the player, for example a `/level` command that opens a different menu for level 0, level 2 and level 5.
 
 ## Format
 
@@ -45,16 +47,16 @@ menu-name2:
 ## Note
 
 * `menu-settings`
-  * `permission`: the required permission to open the menu.
+  * `permission`: the required permission to open the menu. It is optional; without it, the permission is `bettergui.<menu-name>`.
   * `command`: the commands to open the menu.
   * `argument-processor`: the [Argument Processor](/argument) to handle the arguments of the command to open the menu.
 
-* `menu-name1`, `menu-name2`, etc.
-  * `menu`: the file of the menu to open,
-  * `argument`: the argument to pass when opening the menu. It's optional
-  * `requirement`: the [Requirement](/requirement) to check before opening the menu. If it's not set, the plugin will assume that the menu can always be opened.
+* `menu-name1`, `menu-name2`, etc. Every section other than `menu-settings` is one entry of the list. The section name is only a label.
+  * `menu`: the file of the menu to open. This option is required; an entry without it is ignored.
+  * `argument`: the argument to pass when opening the menu. It is optional, and it accepts placeholders.
+  * `requirement`: the [Requirement](/requirement) to check before opening the menu. If it is not set, the plugin assumes that the menu can always be opened.
 
-* The plugin will check the requirement of each menus in the top-down order of the config. If it found a menu whose requirements are met, it would open that menu. Otherwise, nothing happened.
+* The plugin checks the requirements of the entries in the top-down order of the config. It opens the first menu whose requirements are met. If no entry meets its requirements, nothing happens and no menu is opened.
 
 ## Example
 
@@ -95,3 +97,5 @@ menu-settings:
 menu-settings:
   title: "&cYou don't have enough levels!"
 ```
+
+In this example, `/level` first checks whether the player is at least level 5, then at least level 2. The last entry has no requirement, so it always matches and the player always gets a menu. If you drop that last entry, a player below level 2 would get nothing.

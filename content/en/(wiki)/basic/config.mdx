@@ -3,12 +3,15 @@ title: Config
 description: "Configure BetterGUI's global settings in config.yml."
 ---
 
+BetterGUI keeps its global settings in `plugins/BetterGUI/config.yml`. The plugin creates the file on the first start, so you only need to edit it, not create it. Messages live in `plugins/BetterGUI/messages.yml` next to it.
+
+After you change a value, run `/reloadplugin` to apply it.
+
+## Options
+
 ```yaml
 # Use BetterGUI's Click Type with support for number keys
 use-modern-click-type: false
-
-# Whether the plugin replaces all similar variables on every check
-replace-all-variables-each-check: true
 
 # Use the legacy button that supports the old settings
 use-legacy-button: true
@@ -23,3 +26,11 @@ trim-menu-file-extension: false
 # If set to true, the template name will be "<config>/<template>" instead of "<template>"
 include-menu-in-template: false
 ```
+
+## What each option does
+
+* `use-modern-click-type`: when it is `true`, a number key click is reported per hotbar slot (`NUMBER_KEY_0` to `NUMBER_KEY_8`). Otherwise, all number key clicks share the same click type. This matters when you set per-click actions on a button.
+* `use-legacy-button`: when it is `true`, buttons use the legacy implementation, which supports the old button settings. Set it to `false` to use the newer simple button implementation.
+* `relative-menu-name`: when it is `true`, a menu is registered with its path relative to the `menu` folder (for example `sub/shop.yml`) instead of only its file name (`shop.yml`). This affects the name you pass to `/openmenu` and the default menu permission.
+* `trim-menu-file-extension`: when it is `true`, the `.yml` extension is dropped from the menu name, so `shop.yml` becomes `shop`.
+* `include-menu-in-template`: when it is `true`, a template is registered as `<config>/<template>`, using the template file name. This keeps templates from different files apart when they share a name.

@@ -3,7 +3,7 @@ title: Progress Mask
 description: "Show how far a player has progressed toward a maximum value as a bar of buttons."
 ---
 
-It is a mask that shows the progress of the player. It is useful for showing the progress of the player in a quest or a game.
+A progress mask turns a range of slots into a bar. It fills the bar from the first slot: the first slots show `current-button` and the remaining ones show `max-button`. How much is filled follows the ratio between `current` and `max`, so the more slots you give the mask, the smoother the bar looks. It is a quick way to show a level, a quest step or any other number that grows toward a limit.
 
 ## Format
 
@@ -21,10 +21,10 @@ mask-name:
 
 ## Note
 
-* `current`: The current value of the progress. It can be a number or a placeholder.
-* `max`: The max value of the progress. It can be a number or a placeholder.
-* `current-button`: The [Button](/button) that represents the filled part of the progress.
-* `max-button`: The [Button](/button) that represents the empty part of the progress.
+* `current`: the current value of the progress. It can be a number or a placeholder. It defaults to `0`.
+* `max`: the value that counts as a full bar. It can be a number or a placeholder. It defaults to `100`.
+* `current-button`: the [Button](/button) that represents the filled part of the bar.
+* `max-button`: the [Button](/button) that represents the empty part of the bar.
 
 ## Example
 
@@ -44,4 +44,4 @@ demo-slot:
 
 ![Progress 1](progress/progress-1.gif)
 
-Don't worry about the weird last row. I'll explain it later.
+The extra row in the example menu is not part of this mask. The [Hybrid Mask](./hybrid) page shows how to add it with a simple mask.

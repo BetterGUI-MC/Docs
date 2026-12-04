@@ -3,7 +3,9 @@ title: Select
 description: "Add a dropdown input that returns the key of the option a player selects."
 ---
 
-This is an input component that allows the player to select an option from a list.
+A select input lets the player pick one option from a dropdown list. Each option is a key-value pair: the key is the value the input returns, and the value is the text the player sees.
+
+`type: select` also accepts the aliases `combobox`, `radio` and `single-option-input`.
 
 ## Format
 
@@ -34,9 +36,9 @@ select-input-name:
 
 ## Variable
 
-When you use the `{dialog_<name>}` variable, it will return the key of the selected option.
+When you use the `{dialog_<name>}` variable, it returns the key of the selected option.
 
-If you want to get the label of the selected option, you can use the `{dialog_<name>:display}` variable.
+If you want to get the label of the selected option, use the `{dialog_<name>:display}` variable.
 
 ## Example
 
