@@ -1,0 +1,15 @@
+{
+  "title": "Wiki",
+  "root": true,
+  "defaultOpen": true,
+  "pages": [
+    "basic",
+    "menu",
+    "button",
+    "action",
+    "requirement",
+    "modifier",
+    "argument",
+    "misc"
+  ]
+}

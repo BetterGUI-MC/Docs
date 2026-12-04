@@ -1,6 +1,7 @@
 {
   "name": "bettergui.docs",
   "version": "1.0.0",
+  "private": true,
   "description": "The documentation of BetterGUI",
   "homepage": "https://github.com/BetterGUI-MC/Docs",
   "bugs": {
@@ -13,16 +14,33 @@
   "license": "MIT",
   "author": "HSGamer",
   "type": "module",
+  "sideEffects": false,
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build",
-    "preview": "vitepress preview"
+    "dev": "astro dev",
+    "build": "astro build && node scripts/keep-addon-index.mjs",
+    "preview": "astro preview",
+    "types:check": "astro sync && tsc --noEmit"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/react": "^7.1.9",
+    "@fumadocs/astro": "^0.3.0",
+    "@fumadocs/satteri": "^0.8.5",
+    "@fumapress/astro": "0.1.1",
+    "@fumapress/core": "^0.2.0",
+    "astro": "^7.4.12",
+    "fumadocs-core": "^16.19.4",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@^16.19.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "takumi-js": "^2.20.0"
   },
   "devDependencies": {
-    "@types/node": "^24.10.1",
-    "gray-matter": "^4.0.3",
-    "vitepress": "^1.6.4",
-    "vitepress-plugin-tabs": "^0.7.3",
-    "vue": "^3.5.24"
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   }
 }

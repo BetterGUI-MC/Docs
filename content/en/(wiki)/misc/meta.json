@@ -1,0 +1,9 @@
+{
+  "title": "Miscellaneous",
+  "defaultOpen": true,
+  "pages": [
+    "variable",
+    "color",
+    "click"
+  ]
+}

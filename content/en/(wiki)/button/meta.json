@@ -1,0 +1,16 @@
+{
+  "title": "Button",
+  "defaultOpen": true,
+  "pages": [
+    "slot",
+    "empty",
+    "dummy",
+    "air",
+    "null",
+    "simple",
+    "animated",
+    "predicate",
+    "list",
+    "template"
+  ]
+}

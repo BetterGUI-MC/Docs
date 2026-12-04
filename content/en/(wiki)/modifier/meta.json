@@ -1,0 +1,16 @@
+{
+  "title": "Item Modifier",
+  "defaultOpen": true,
+  "pages": [
+    "amount",
+    "durability",
+    "enchantment",
+    "flag",
+    "lore",
+    "material",
+    "name",
+    "nbt",
+    "potion",
+    "skull"
+  ]
+}

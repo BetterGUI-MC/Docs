@@ -1,0 +1,31 @@
+{
+  "title": "Addons",
+  "pages": [
+    "advanced-cooldown",
+    "alternative-command-listener",
+    "anvil-gui",
+    "ascii-placeholders",
+    "better-dialogs",
+    "better-forms",
+    "bundle-scroll",
+    "bungee-link",
+    "converter",
+    "dynamic-title",
+    "enchant-keyring",
+    "eval-extra",
+    "exterheads",
+    "item-gotcha",
+    "itembridge-hook",
+    "masked-gui",
+    "meta-play",
+    "paper-spec",
+    "player-points-bridge",
+    "switch-icon",
+    "token-manager-bridge",
+    "trade-mart",
+    "vault-bridge",
+    "world-and-region",
+    "x-cross"
+  ],
+  "root": true
+}

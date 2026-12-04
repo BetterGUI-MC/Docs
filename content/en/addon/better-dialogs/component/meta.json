@@ -1,0 +1,9 @@
+{
+  "title": "Component",
+  "pages": [
+    "text",
+    "item",
+    "input",
+    "action"
+  ]
+}

@@ -1,0 +1,15 @@
+---
+import type { LayoutProps } from "@fumapress/astro/config";
+import type { app } from "../../press.config";
+import { AddonDocs } from "../components/addon-docs";
+
+type Props = LayoutProps<typeof app, "docs"> & {
+  addon?: { source?: string; download?: string };
+};
+const { island, addon } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<AddonDocs client:load island={island} addon={addon} base={base}>
+  <slot />
+</AddonDocs>

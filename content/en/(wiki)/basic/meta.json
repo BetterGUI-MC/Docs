@@ -1,0 +1,12 @@
+{
+  "title": "Basic",
+  "defaultOpen": true,
+  "pages": [
+    "installation",
+    "menu",
+    "addon",
+    "command",
+    "config",
+    "faq"
+  ]
+}

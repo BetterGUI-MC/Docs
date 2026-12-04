@@ -1,0 +1,70 @@
+---
+import HomeLayout from "@fumapress/astro/components/HomeLayout.astro";
+import { getPressContext } from "@fumapress/astro/runtime";
+
+const { withBase } = getPressContext();
+const logo = "https://raw.githubusercontent.com/BetterGUI-MC/.github/main/images/logo.svg";
+
+const actions = [
+  { text: "Get Started", href: withBase("/basic/installation"), primary: true },
+  { text: "Addons", href: withBase("/addon"), primary: false },
+];
+
+const features = [
+  { icon: "⚡", title: "Stable", details: "Reliable and production-ready for all server types" },
+  { icon: "🧩", title: "Modular Design", details: "Extensible architecture with addons to add more features" },
+  { icon: "📈", title: "From Simple to Complex", details: "Build menus from basic layouts to advanced configurations" },
+  { icon: "🎮", title: "Comprehensive Features", details: "Menus, buttons, modifiers, actions, and requirements" },
+  { icon: "🔌", title: "Plugin Integration", details: "PlaceholderAPI support and addon ecosystem" },
+  { icon: "🚀", title: "Addon Ecosystem", details: "BungeeCord, Vault, PlaceholderAPI and more integrations" },
+];
+---
+
+<HomeLayout
+  title="BetterGUI"
+  description="An animated menu, a simple menu-designing tool, or just a better GUI plugin"
+>
+  <main class="flex flex-1 flex-col">
+    <section class="mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-20 text-center lg:py-28">
+      <img src={logo} alt="BetterGUI" class="size-24" />
+      <h1 class="mt-6 bg-gradient-to-r from-purple-500 to-sky-400 bg-clip-text text-4xl font-bold text-transparent sm:text-5xl">
+        BetterGUI
+      </h1>
+      <p class="mt-4 max-w-2xl text-xl font-medium text-fd-foreground sm:text-2xl">
+        A Minecraft plugin to create menus
+      </p>
+      <p class="mt-2 max-w-2xl text-fd-muted-foreground">
+        Modular design with addons to extend functionality
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        {
+          actions.map((action) => (
+            <a
+              href={action.href}
+              class:list={[
+                "rounded-full px-6 py-2.5 text-sm font-medium no-underline transition",
+                action.primary
+                  ? "bg-fd-primary text-fd-primary-foreground hover:opacity-90"
+                  : "bg-fd-secondary text-fd-secondary-foreground hover:bg-fd-accent",
+              ]}
+            >
+              {action.text}
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mx-auto grid w-full max-w-6xl gap-4 px-4 pb-20 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((feature) => (
+          <div class="rounded-xl border bg-fd-card p-6">
+            <div class="text-2xl">{feature.icon}</div>
+            <h2 class="mt-3 text-base font-semibold text-fd-card-foreground">{feature.title}</h2>
+            <p class="mt-1 text-sm text-fd-muted-foreground">{feature.details}</p>
+          </div>
+        ))
+      }
+    </section>
+  </main>
+</HomeLayout>

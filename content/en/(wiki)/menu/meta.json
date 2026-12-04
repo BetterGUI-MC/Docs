@@ -1,0 +1,9 @@
+{
+  "title": "Menu",
+  "defaultOpen": true,
+  "pages": [
+    "simple",
+    "addon",
+    "predicate"
+  ]
+}

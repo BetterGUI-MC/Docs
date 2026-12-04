@@ -1,0 +1,18 @@
+{
+  "title": "Action",
+  "defaultOpen": true,
+  "pages": [
+    "player",
+    "console",
+    "op",
+    "permission",
+    "menu-open",
+    "menu-update",
+    "menu-back",
+    "menu-close",
+    "broadcast",
+    "tell",
+    "sound",
+    "delay"
+  ]
+}

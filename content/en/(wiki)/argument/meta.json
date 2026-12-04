@@ -1,0 +1,12 @@
+{
+  "title": "Argument Processor",
+  "defaultOpen": true,
+  "pages": [
+    "decimal",
+    "entity",
+    "material",
+    "number",
+    "player",
+    "store"
+  ]
+}

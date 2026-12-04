@@ -1,0 +1,9 @@
+{
+  "title": "Input",
+  "pages": [
+    "text",
+    "checkbox",
+    "slider",
+    "select"
+  ]
+}

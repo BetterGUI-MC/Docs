@@ -1,0 +1,12 @@
+{
+  "title": "Requirement",
+  "defaultOpen": true,
+  "pages": [
+    "set",
+    "condition",
+    "cooldown",
+    "level",
+    "permission",
+    "version"
+  ]
+}

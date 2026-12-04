@@ -1,0 +1,23 @@
+{
+  "title": "Mask",
+  "pages": [
+    "simple",
+    "multi-slot",
+    "pattern",
+    "progress",
+    "hybrid",
+    "animated",
+    "one-time-animated",
+    "predicate",
+    "list",
+    "button-paginated",
+    "sequence-paginated",
+    "mask-paginated",
+    "template",
+    "switch",
+    "player-list",
+    "value-list",
+    "key-value-list",
+    "filtered-button-paginated"
+  ]
+}

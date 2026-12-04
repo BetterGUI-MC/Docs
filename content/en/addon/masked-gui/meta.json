@@ -1,0 +1,8 @@
+{
+  "title": "MaskedGUI",
+  "pages": [
+    "slot-grid",
+    "dynamic-slot",
+    "mask"
+  ]
+}
