@@ -7,6 +7,8 @@ source: "https://github.com/BetterGUI-MC/BundleScroll/"
 download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/BundleScroll/"
 ---
 
+import exampleVideo from "./bundle-scroll/example.webm";
+
 This addon adds the `scroll` button type (alias `bundle`): a bundle item the player can scroll through, with an action for each direction. Use it for anything that should move back and forth, such as a page counter or a value the player adjusts.
 
 :::warning
@@ -69,4 +71,4 @@ scroll-button:
 This example uses [MetaPlay](meta-play) to store the `count` value.
 :::
 
-<video autoplay="autoplay" controls="controls" src="./bundle-scroll/example.webm" />
+<video autoplay="autoplay" controls="controls" src={exampleVideo} />

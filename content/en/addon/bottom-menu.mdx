@@ -1,0 +1,229 @@
+---
+title: Bottom Menu
+description: "Show a BetterGUI menu in the player's inventory instead of a separate window."
+addon-page: true
+source: "https://github.com/BetterGUI-MC/BottomMenu/"
+download: "https://ci.codemc.io/job/BetterGUI-MC/view/Addon/job/BottomMenu/"
+---
+
+import exampleVideo from "./bottom-menu/example.webm";
+
+This addon adds the `bottom-menu` menu type (aliases `bottom-gui` and `bottom`). Instead of opening a separate inventory window, it shows the menu buttons in the player's own inventory. While the menu is open, the player's items are hidden, the buttons take their place, and the items come back when the menu closes.
+
+Use it for a menu that should sit in the player's inventory, such as a quick-action bar or a lobby selector.
+
+## Open from another menu
+
+The recommended way to open a bottom menu is to add the `open` action to the `menu-settings.open-action` of another menu, so the bottom menu opens together with that menu and both are shown at the same time:
+
+```yaml
+# main.yml
+menu-settings:
+  name: "&eMain Menu"
+  command: menu
+  open-action:
+  - "open: bottom.yml"
+  close-action:
+  - "close-bottom-menu"
+```
+
+```yaml
+# bottom.yml
+menu-settings:
+  menu-type: bottom-menu
+
+info:
+  slot: 4
+  material: PAPER
+  name: "&eInfo"
+```
+
+When `close-on-inventory-close` is `true` (the default), closing the main menu also closes the bottom menu. When it is `false`, the bottom menu stays open in the player's inventory after the main menu closes, so add `close-bottom-menu` to the `close-action` of the main menu to close it together (as shown in `main.yml` above).
+
+## Example
+
+```yaml
+menu-settings:
+  menu-type: bottom-menu
+  command: bottommenu
+  auto-refresh: 20
+  open-action:
+  - "tell: &eBottom menu opened"
+  close-action:
+  - "tell: &cBottom menu closed"
+
+# Row 1 is shown in the main inventory
+info:
+  slot: 4
+  material: BOOK
+  name: "&e&lServer Info"
+  lore:
+  - "&7Welcome, &f{player}"
+  - "&7Online players: &f{online}"
+  command: "tell: &aWelcome to the server, {player}!"
+
+# Row 4 is shown in the hotbar
+close:
+  slot: 35
+  material: BARRIER
+  name: "&c&lClose"
+  lore:
+  - "&7Click to close the menu"
+  command: "close-bottom-menu"
+```
+
+![Example](bottom-menu/example.png)
+
+## Format
+
+```yaml
+menu-settings:
+  menu-type: bottom-menu
+
+  # The actions when the player opens the menu
+  open-action:
+  - action
+  - action
+  ...
+
+  # The actions when the player closes the menu
+  close-action:
+  - action
+  - action
+  ...
+
+  # How often the menu refreshes itself, in ticks
+  auto-refresh: <ticks>
+  #ticks: <ticks>
+
+  # The requirement before the player can open the menu
+  view-requirement:
+    <requirement-set>
+    <requirement-set>
+    ...
+
+  # The permission required to open the menu
+  permission: bettergui.test
+
+  # The command to open the menu
+  command:
+  - command1
+  - command2
+  ...
+
+  # The list of argument processors to process the arguments of the command to open the menu
+  argument-processor:
+  - <argument-processor>
+  - <argument-processor>
+
+# This is a special button. It will fill all empty slots (You don't need to set this button)
+default-button:
+  <button-settings>
+
+button1:
+  slot: 0
+  <button-settings>
+button2:
+  slot: 27
+  <button-settings>
+...
+```
+
+## Note
+
+* The menu has a fixed size of 4 rows (36 slots), because it uses the 36 slots of the player's inventory. Slots `0` to `26` (rows 1 to 3) appear in the main inventory, and slots `27` to `35` (row 4) appear in the hotbar. The layout is the same as a 4-row chest.
+* `open-action`, `close-action`, `view-requirement`, `permission`, `command` and `argument-processor` work the same as in [Simple Menu](/menu/simple).
+* `auto-refresh` and `ticks` are the same setting, in ticks.
+* `default-button` and `default-icon` are the same special button. It fills every slot that has no button of its own.
+* Because there is no separate window, `title`, `name`, `rows`, `inventory-type` and `close-requirement` have no effect.
+* While the menu is open, the addon blocks moving, dropping and using the items of the player. Close the bottom menu to give the player their items back.
+
+## Action
+
+* `close-bottom-menu`
+* `close-bottom`
+
+The action closes the bottom menu for the player. Use it in a button that should close the menu.
+
+```yaml
+close-button:
+  slot: 35
+  material: BARRIER
+  name: "&cClose"
+  command: "close-bottom-menu"
+```
+
+## Multiple bottom menus
+
+One main menu can use several bottom menus. The main menu below opens `bottom-stats.yml` together with itself, and its `open-shop` button switches to `bottom-shop.yml`:
+
+```yaml
+# main.yml
+menu-settings:
+  name: "&eMain Menu"
+  command: menu
+  open-action:
+  - "open: bottom-stats.yml"
+  close-action:
+  - "close-bottom-menu"
+
+# Switch to another bottom menu from a button
+open-shop:
+  slot: 0
+  material: EMERALD
+  name: "&eShop"
+  command: "open: bottom-shop.yml"
+```
+
+```yaml
+# bottom-stats.yml
+menu-settings:
+  menu-type: bottom-menu
+
+stats:
+  slot: 4
+  material: PAPER
+  name: "&eStats"
+
+info:
+  slot: 22
+  material: COMPASS
+  name: "&eServer Info"
+```
+
+```yaml
+# bottom-shop.yml
+menu-settings:
+  menu-type: bottom-menu
+
+shop:
+  slot: 4
+  material: EMERALD
+  name: "&eShop"
+
+back:
+  slot: 35
+  material: BARRIER
+  name: "&cBack"
+  command: "open: bottom-stats.yml"
+```
+
+Opening another bottom menu replaces the one that is currently displayed.
+
+<video autoplay="autoplay" controls="controls" src={exampleVideo} />
+
+## Config.yml
+
+```yaml
+# The type of menu handler the addon will use
+# Available: AUTO, BUKKIT, PACKETEVENTS
+handler-type: AUTO
+
+# Close the bottom menu when the player closes an inventory
+close-on-inventory-close: true
+```
+
+* `handler-type`: `AUTO` uses PacketEvents when the [PacketEvents](https://modrinth.com/plugin/packetevents) plugin is enabled, and the Bukkit handler otherwise. `BUKKIT` places the menu items in the player's real inventory and restores the saved items when the menu closes. `PACKETEVENTS` sends the menu items to the player's client only, so the real inventory is never changed. An invalid value falls back to `BUKKIT`.
+* `close-on-inventory-close`: when `true` (default), closing an inventory also closes the bottom menu.
+
+After you change the config, run `/reloadplugin` to apply it.
