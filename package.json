@@ -22,15 +22,15 @@
     "types:check": "astro sync && tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/react": "^7.1.9",
-    "@fumadocs/astro": "^0.3.0",
-    "@fumadocs/satteri": "^0.8.5",
-    "@fumapress/astro": "0.1.1",
-    "@fumapress/core": "^0.2.0",
+    "@fumadocs/astro": "^0.5.0",
+    "@fumadocs/satteri": "^0.10.0",
+    "@fumapress/astro": "0.3.0",
+    "@fumapress/core": "^0.4.0",
     "astro": "^7.4.12",
-    "fumadocs-core": "^16.19.4",
-    "fumadocs-ui": "npm:@fumadocs/base-ui@^16.19.4",
+    "fumadocs-core": "^17.0.3",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@^17.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "takumi-js": "^2.20.0"
