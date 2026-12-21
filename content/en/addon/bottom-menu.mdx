@@ -13,6 +13,10 @@ This addon adds the `bottom-menu` menu type (aliases `bottom-gui` and `bottom`).
 
 Use it for a menu that should sit in the player's inventory, such as a quick-action bar or a lobby selector.
 
+:::tip
+It is recommended to install [PacketEvents](https://modrinth.com/plugin/packetevents). With `handler-type: AUTO`, the addon will automatically use the PacketEvents handler.
+:::
+
 ## Open from another menu
 
 The recommended way to open a bottom menu is to add the `open` action to the `menu-settings.open-action` of another menu, so the bottom menu opens together with that menu and both are shown at the same time:
